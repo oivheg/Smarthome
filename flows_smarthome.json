@@ -165,11 +165,11 @@
                 "y": 200,
                 "wires": [
                     {
-                        "id": "a2ca5e419e4f16a4",
+                        "id": "8cb427269bc18d77",
                         "port": 0
                     },
                     {
-                        "id": "d34750618f80b518",
+                        "id": "43b19fa498d68b02",
                         "port": 1
                     }
                 ]
@@ -2358,7 +2358,9 @@
         "x": 710,
         "y": 200,
         "wires": [
-            [],
+            [
+                "43b19fa498d68b02"
+            ],
             [
                 "d34750618f80b518"
             ]
@@ -2386,6 +2388,58 @@
         "y": 240,
         "wires": [
             [],
+            [
+                "43b19fa498d68b02"
+            ]
+        ]
+    },
+    {
+        "id": "43b19fa498d68b02",
+        "type": "switch",
+        "z": "94ff8f0f.02c5a",
+        "name": "movement",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "false"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 1150,
+        "y": 280,
+        "wires": [
+            [
+                "8cb427269bc18d77"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "8cb427269bc18d77",
+        "type": "switch",
+        "z": "94ff8f0f.02c5a",
+        "name": "!away",
+        "property": "Mode",
+        "propertyType": "global",
+        "rules": [
+            {
+                "t": "neq",
+                "v": "away",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1250,
+        "y": 180,
+        "wires": [
             []
         ]
     },
@@ -18382,7 +18436,8 @@
         "y": 820,
         "wires": [
             [
-                "66294b131746695a"
+                "66294b131746695a",
+                "d3ea651028dca011"
             ]
         ]
     },
@@ -18730,6 +18785,51 @@
         "wires": [
             [
                 "0b24c14be8e94b86"
+            ]
+        ]
+    },
+    {
+        "id": "d3ea651028dca011",
+        "type": "debug",
+        "z": "19a61e2a.75f152",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "ebe5048a63460d12",
+        "type": "inject",
+        "z": "19a61e2a.75f152",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 380,
+        "y": 740,
+        "wires": [
+            [
+                "1a2a1f5a64482b86"
             ]
         ]
     },
@@ -22820,14 +22920,14 @@
         "z": "189409faf8842877",
         "g": "373af117a783f7e4",
         "name": "",
-        "filename": "D:\\02-Honeypot\\miles\\Smarthome\\temperature_log.csv",
+        "filename": "temperature_log.csv",
         "filenameType": "str",
         "format": "utf8",
         "chunk": false,
         "sendError": false,
         "encoding": "none",
         "allProps": false,
-        "x": 1740,
+        "x": 1640,
         "y": 820,
         "wires": [
             [
@@ -23243,7 +23343,7 @@
         "z": "189409faf8842877",
         "g": "d97117a1dc66902a",
         "name": "Context & State Ingestion",
-        "func": "// 1. STATE & CONTEXT INGESTION\nconst num = (k, d) => { const v = Number(flow.get(k)); return isFinite(v) ? v : d; };\nconst now = Date.now();\nconst d = new Date();\nconst hour = d.getHours();\nconst min = d.getMinutes();\nconst dow = d.getDay(); \nconst isWeekend = (dow === 0 || dow === 6);\nglobal.set(\"isWeekend\", isWeekend);\n// --- DYNAMIC SCHEDULE CALCULATION ---\nconst PRE_BED_START = 20.5;   // pre-bedtime window 20:30-22:00\nconst BED_START = 22;\nconst COAST_HOURS = 1;        // stop adding heat this long before pre-bedtime so bedrooms drift down\n\nlet calculatedTimeMode = 'night'; \nconst timeAsFloat = hour + (min / 60);\nconst morningStart = isWeekend ? 7.5 : 5.5;\n\nif (timeAsFloat >= BED_START || timeAsFloat < morningStart) {\n    calculatedTimeMode = 'night';\n} else if (timeAsFloat >= morningStart && timeAsFloat < 8.5) {\n    calculatedTimeMode = 'morning';\n} else if (timeAsFloat >= 8.5 && timeAsFloat < PRE_BED_START) {\n    calculatedTimeMode = 'day';\n} else if (timeAsFloat >= PRE_BED_START && timeAsFloat < BED_START) {\n    calculatedTimeMode = 'pre-bedtime';\n}\n\nflow.set('timeMode', calculatedTimeMode);\n\nlet ctx = {\n    upstairs: num('upstairsTemp', 20),\n    downstairs: num('downstairsTemp', 20),\n    outside: num('outsideTemp', 10),\n    cloud: num('cloudCover', 50),\n    wind: num('windSpeed', 0),\n    out1h: num('outside1h', num('outsideTemp', 10)),\n    out6h: num('outside6h', num('outsideTemp', 10)),\n    rain6h: num('rain6h', 0),\n    fc24Avg: num('forecast24hAvg', num('outsideTemp', 10)),\n    \n    desired: num('desiredTemp', 22),\n    bedtime: num('bedtimeTemp', 19),\n    awayTgt: num('awayTemp', 21),\n    vacationTgt: num('vacationTemp', 18),\n    millWinter: num('millWinterTemp', 23),\n    millSummer: num('millSummerTemp', 22),\n    millIdle: num('millIdleTemp', 22),\n    dogMaxTemp: num('dogMaxTemp', 24),\n    \n    isSummer: !!flow.get('isSummer'),\n    isQuietFan: !!flow.get('isQuietFan'),\n    timeMode: calculatedTimeMode,\n    preBedCoast: calculatedTimeMode === 'day' && timeAsFloat >= PRE_BED_START - COAST_HOURS,\n    manualOR: flow.get('manualOverride'),\n    swingOR: flow.get('swingOverride'),\n    manualMode: !!global.get('manualmode'),\n    visitorMode: (global.get('VisitorMode') || {}).enabled === true,\n    standby: global.get('isStandBy'),\n    \n    lastAction: flow.get('lastHPAction') || 'off',\n    lastActionTs: flow.get('lastHPActionTime') || 0,\n    \n    now: now,\n    hour: hour\n};\n\nctx.seasonLabel = ctx.isSummer ? 'Summer' : 'Winter';\nflow.set('seasonLabel', ctx.seasonLabel);\n\n// Downstairs trend (°C per hour) over the last ~30 min.\n// Used to anticipate overshoot (sun, cooking, Mill thermal lag) before it happens.\nconst TREND_WINDOW_MS = 30 * 60 * 1000;\nconst TREND_MIN_SPAN_MS = 15 * 60 * 1000;\nconst samples = (flow.get('dnSamples') || []).filter(s => now - s.ts <= TREND_WINDOW_MS);\nconst lastSample = samples[samples.length - 1];\nif (!lastSample || now - lastSample.ts >= 60 * 1000) samples.push({ ts: now, v: ctx.downstairs });\nflow.set('dnSamples', samples);\nconst oldest = samples[0];\nctx.dnTrend = (oldest && now - oldest.ts >= TREND_MIN_SPAN_MS)\n    ? (ctx.downstairs - oldest.v) / ((now - oldest.ts) / 3600000)\n    : 0;\n\n// TV Logic\nctx.watching = ctx.standby === false;\nif (ctx.watching) flow.set('lastTvOnTime', now);\nconst lastTvOn = flow.get('lastTvOnTime') || 0;\nctx.tvActive = ctx.watching || (now - lastTvOn) < 15 * 60 * 1000;\n\n// Time & WFH Logic\nctx.isNightTime = (hour >= 23 || hour < 5);\nlet rawHomeMode = (global.get('Mode') || 'home').toLowerCase();\n\n// Presence Anti-flap (5 min)\nconst lastStableMode = flow.get('lastStableHomeMode') || rawHomeMode;\nconst lastStableModeTs = flow.get('lastStableHomeModeTime') || 0;\nif (rawHomeMode !== lastStableMode) {\n    if ((now - lastStableModeTs) < 5 * 60 * 1000) {\n        rawHomeMode = lastStableMode; \n    } else {\n        flow.set('lastStableHomeMode', rawHomeMode);\n        flow.set('lastStableHomeModeTime', now);\n    }\n} else if (!lastStableModeTs) {\n    flow.set('lastStableHomeMode', rawHomeMode);\n    flow.set('lastStableHomeModeTime', now);\n}\n\nctx.homeMode = rawHomeMode;\nctx.isWFH = !ctx.isSummer && ctx.homeMode === 'home' && !isWeekend && hour >= 8 && hour < 15;\n\nctx.isNightHours = (ctx.timeMode === 'night' || ctx.homeMode === 'sleep' || ctx.isNightTime);\n\nmsg.ctx = ctx;\nreturn msg;\n",
+        "func": "// 1. STATE & CONTEXT INGESTION\nconst num = (k, d) => { const v = Number(flow.get(k)); return isFinite(v) ? v : d; };\nconst now = Date.now();\nconst d = new Date();\nconst hour = d.getHours();\nconst min = d.getMinutes();\nconst dow = d.getDay(); \nconst isWeekend = (dow === 0 || dow === 6);\nglobal.set(\"isWeekend\", isWeekend);\n\n// --- DYNAMIC SCHEDULE CALCULATION ---\nconst PRE_BED_START = 20.5;   // pre-bedtime window 20:30-22:00\nconst BED_START = 22;\nconst COAST_HOURS = 1;        // stop adding heat this long before pre-bedtime so bedrooms drift down\n\nlet calculatedTimeMode = 'night'; \nconst timeAsFloat = hour + (min / 60);\nconst morningStart = isWeekend ? 7.5 : 5.5;\n\nif (timeAsFloat >= BED_START || timeAsFloat < morningStart) {\n    calculatedTimeMode = 'night';\n} else if (timeAsFloat >= morningStart && timeAsFloat < 8.5) {\n    calculatedTimeMode = 'morning';\n} else if (timeAsFloat >= 8.5 && timeAsFloat < PRE_BED_START) {\n    calculatedTimeMode = 'day';\n} else if (timeAsFloat >= PRE_BED_START && timeAsFloat < BED_START) {\n    calculatedTimeMode = 'pre-bedtime';\n}\n\nflow.set('timeMode', calculatedTimeMode);\n\nlet ctx = {\n    upstairs: num('upstairsTemp', 20),\n    downstairs: num('downstairsTemp', 20),\n    outside: num('outsideTemp', 10),\n    cloud: num('cloudCover', 50),\n    wind: num('windSpeed', 0),\n    out1h: num('outside1h', num('outsideTemp', 10)),\n    out6h: num('outside6h', num('outsideTemp', 10)),\n    rain6h: num('rain6h', 0),\n    fc24Avg: num('forecast24hAvg', num('outsideTemp', 10)),\n    \n    desired: num('desiredTemp', 22),\n    bedtime: num('bedtimeTemp', 19),\n    awayTgt: num('awayTemp', 21),\n    vacationTgt: num('vacationTemp', 18),\n    millWinter: num('millWinterTemp', 23),\n    millSummer: num('millSummerTemp', 22),\n    millIdle: num('millIdleTemp', 22),\n    dogMaxTemp: num('dogMaxTemp', 24),\n    \n    isSummer: !!flow.get('isSummer'),\n    isQuietFan: !!flow.get('isQuietFan'),\n    timeMode: calculatedTimeMode,\n    preBedCoast: calculatedTimeMode === 'day' && timeAsFloat >= PRE_BED_START - COAST_HOURS,\n    manualOR: flow.get('manualOverride'),\n    swingOR: flow.get('swingOverride'),\n    manualMode: !!global.get('manualmode'),\n    visitorMode: (global.get('VisitorMode') || {}).enabled === true,\n    standby: global.get('isStandBy'),\n    \n    lastAction: flow.get('lastHPAction') || 'off',\n    lastActionTs: flow.get('lastHPActionTime') || 0,\n    \n    now: now,\n    hour: hour\n};\n\nctx.seasonLabel = ctx.isSummer ? 'Summer' : 'Winter';\nflow.set('seasonLabel', ctx.seasonLabel);\n\n// Downstairs trend (°C per hour) over the last ~30 min.\nconst TREND_WINDOW_MS = 30 * 60 * 1000;\nconst TREND_MIN_SPAN_MS = 15 * 60 * 1000;\nconst samples = (flow.get('dnSamples') || []).filter(s => now - s.ts <= TREND_WINDOW_MS);\nconst lastSample = samples[samples.length - 1];\nif (!lastSample || now - lastSample.ts >= 60 * 1000) samples.push({ ts: now, v: ctx.downstairs });\nflow.set('dnSamples', samples);\nconst oldest = samples[0];\nctx.dnTrend = (oldest && now - oldest.ts >= TREND_MIN_SPAN_MS)\n    ? (ctx.downstairs - oldest.v) / ((now - oldest.ts) / 3600000)\n    : 0;\n\n// TV Logic\nctx.watching = ctx.standby === false;\nif (ctx.watching) flow.set('lastTvOnTime', now);\nconst lastTvOn = flow.get('lastTvOnTime') || 0;\nctx.tvActive = ctx.watching || (now - lastTvOn) < 15 * 60 * 1000;\n\n// Time & WFH Logic\nctx.isNightTime = (hour >= 23 || hour < 5);\nlet rawHomeMode = (global.get('Mode') || 'home').toLowerCase();\n\n// Presence Anti-flap (5 min)\nconst lastStableMode = flow.get('lastStableHomeMode') || rawHomeMode;\nconst lastStableModeTs = flow.get('lastStableHomeModeTime') || 0;\nif (rawHomeMode !== lastStableMode) {\n    if ((now - lastStableModeTs) < 5 * 60 * 1000) {\n        rawHomeMode = lastStableMode; \n    } else {\n        flow.set('lastStableHomeMode', rawHomeMode);\n        flow.set('lastStableHomeModeTime', now);\n    }\n} else if (!lastStableModeTs) {\n    flow.set('lastStableHomeMode', rawHomeMode);\n    flow.set('lastStableHomeModeTime', now);\n}\n\nctx.homeMode = rawHomeMode;\nctx.isWFH = !ctx.isSummer && ctx.homeMode === 'home' && !isWeekend && hour >= 8 && hour < 15;\n\n// Clock-based Night Mode (22:00 onwards stays identical to before)\nctx.isNightHours = (ctx.timeMode === 'night' || ctx.isNightTime);\n\n// Bedtime Mode triggers at 20:30 OR when Mode === \"sleep\" (until 22:00 Night Mode takes over)\nctx.isBedtimeMode = !ctx.isNightHours && (ctx.timeMode === 'pre-bedtime' || ctx.homeMode === 'sleep');\n\nmsg.ctx = ctx;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -23264,7 +23364,7 @@
         "z": "189409faf8842877",
         "g": "d97117a1dc66902a",
         "name": "Core Rules Engine",
-        "func": "// CORE RULES ENGINE (heat pump)\n// Outputs:\n//   1. Sensibo command  – only when the command changed (→ Sensibo queue)\n//   2. State            – every cycle (→ UI + Mill Controller)\n//   3. Re-assert        – every ON command, re-sent once 60s later if still current\n\n// 1. CONTEXT & SAFETY\nconst ctx = msg.ctx;\nconst force = msg.payload === 'reset' || msg.payload === 'force';\n\nconst isBlocked = ['visitor', 'guest', 'manual'].includes(ctx.homeMode) || ctx.manualMode || ctx.visitorMode;\nif (isBlocked) {\n    const enteringBlocked = flow.get('sensiboBlocked') !== true;\n    if (enteringBlocked) {\n        flow.set('sensiboGeneration', (flow.get('sensiboGeneration') || 0) + 1);\n    }\n    flow.set('sensiboBlocked', true);\n    flow.set('lastSensiboHash', '');\n    flow.set('controlReason', 'BLOCKED'); \n    flow.set('heatpumpAction', 'paused'); \n    node.status({ fill: 'yellow', shape: 'ring', text: 'BLOCKED (remote in control)' });\n    return [enteringBlocked ? { reset: true } : null, { ctx: ctx, hp: { action: 'paused', reason: 'BLOCKED' }, force: force }, enteringBlocked ? { reset: true } : null];\n}\nif (flow.get('sensiboBlocked')) {\n    flow.set('sensiboBlocked', false);\n    flow.set('lastSensiboHash', '');\n}\n\n// --- PREDICTIVE WEATHER BOOST ---\nlet weatherBoost = 0;\nconst lowestForecast = Math.min(ctx.outside, ctx.out1h, ctx.out6h);\n\nif (!ctx.isNightHours && ctx.timeMode !== 'pre-bedtime') {\n    if (lowestForecast < 10) {\n        weatherBoost = 1.0;\n    } else if (lowestForecast < 15) {\n        weatherBoost = 0.5;\n    }\n}\n// ---------------------------------\n\n// 2. CORE LOGIC\nlet action = 'off', setpoint = ctx.desired, fan = 'low', swing = 'fixedBottom', reason = '';\nlet bypassQuietFan = false; // Flag to allow high fan during emergencies\n\nconst dogMax = ctx.dogMaxTemp;\nconst isCooling = ctx.lastAction === 'cool';\n\n// Hysteresis: start below tgt-0.5 (earlier by startEarly), stop at tgt+0.2.\nconst HEAT_START = 0.5, HEAT_STOP = 0.2;\nconst needsHeat = (t, tgt, startEarly) => {\n    return ctx.lastAction === 'heat' ? (t < tgt + HEAT_STOP) : (t < tgt - HEAT_START + (startEarly || 0));\n};\n\nconst upstairsDelta = ctx.upstairs - ctx.desired;\nconst downstairsDelta = ctx.downstairs - ctx.desired;\n\n// LOGIC TREE\nif (ctx.manualOR && ctx.manualOR !== 'auto') {\n    action = ctx.manualOR === 'on' ? (ctx.isSummer ? 'cool' : 'heat') : ctx.manualOR;\n    reason = 'Manual OVR: ' + action;\n} else if (ctx.upstairs > 30 || ctx.downstairs > 30) {\n    action = 'cool'; setpoint = 22; fan = 'high'; swing = 'fixedBottom'; reason = 'SAFETY HIGH'; bypassQuietFan = true;\n} else if (ctx.upstairs >= dogMax) {\n    action = 'cool'; setpoint = 20; fan = 'high'; swing = 'fixedTop'; reason = 'DOG SAFETY'; bypassQuietFan = true;\n} else if (ctx.timeMode === 'pre-bedtime') {\n    // --- PRE-BEDTIME AGGRESSIVE COOLING (20:30 to 22:00) ---\n    const bedTgt = ctx.bedtime;\n    const dnOver = ctx.downstairs - bedTgt;\n    const upOver = ctx.upstairs - bedTgt;\n    const preBedCoolDn = isCooling ? dnOver > -0.3 : dnOver > 0.5;\n    const preBedCoolUp = (isCooling ? upOver > 1.5 : upOver > 2.5) && dnOver > -0.3;\n\n    if (preBedCoolDn) {\n        action = 'cool'; swing = 'fixedBottom';\n        setpoint = dnOver > 2 ? 16 : (dnOver > 1 ? 17 : 18);\n        fan = dnOver > 1.5 ? 'high' : (dnOver > 0.5 ? 'medium' : 'low');\n        if (ctx.tvActive && fan === 'high') fan = 'medium';   \n        bypassQuietFan = dnOver > 1.5;\n        reason = (dnOver > 1.5 ? 'Pre-Bedtime Rapid Cool' : 'Pre-Bedtime Cool') + ' DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt;\n    } else if (preBedCoolUp) {\n        action = 'cool'; setpoint = 19; fan = 'low'; swing = 'fixedTop';\n        reason = 'Pre-Bedtime Cool UP ' + ctx.upstairs.toFixed(1);\n    } else if (!ctx.tvActive && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n        action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n    } else {\n        action = 'off'; reason = 'Pre-Bedtime Idle';\n    }\n} else if (ctx.isNightHours) {\n    // --- NIGHT MODE (22:00 onwards) ---\n    // Minimal cooling allowed here just to protect sleep, but relies mostly on drift\n    const dnOver = ctx.downstairs - ctx.bedtime;\n    if (dnOver > 1.5) { \n        action = 'cool'; setpoint = ctx.bedtime - 1; fan = 'low'; swing = 'fixedBottom'; reason = 'Night Cooling';\n    } else if (!ctx.tvActive && needsHeat(ctx.downstairs, ctx.bedtime)) {\n        action = 'heat'; setpoint = ctx.bedtime + 2; fan = 'low'; reason = 'Night Heating';\n    } else {\n        action = 'off'; reason = 'Night Mode Idle';\n    }\n} else if (ctx.isSummer) {\n    // --- SUMMER MODE ---\n    if (downstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 18; fan = 'high'; swing = 'fixedBottom'; reason = 'Summer Cooling (Downstairs Hot)'; bypassQuietFan = true;\n    } else if (upstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 20; fan = 'medium'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Med)';\n    } else if (upstairsDelta >= (isCooling ? 0.5 : 1.0)) {\n        action = 'cool'; setpoint = 21; fan = 'low'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Low)';\n    } else if (needsHeat(ctx.downstairs, ctx.desired - 0.5)) {\n        action = 'heat'; setpoint = ctx.desired + 1; fan = 'medium'; reason = 'Summer Heating (Cold Forecast)';\n    } else {\n        action = 'off'; reason = 'Temp OK (Summer)';\n    }\n} else {\n    // --- WINTER / WFH MODE ---\n    const dnTarget = ctx.preBedCoast ? Math.min(ctx.desired, ctx.bedtime + 1) : ctx.desired;\n    const solarGain = ctx.cloud < 40 && ctx.hour >= 9 && ctx.hour < 16;\n    const dnStop = dnTarget - ((solarGain || ctx.dnTrend > 0.5) ? 0.3 : 0);\n    \n    // Check if we are in the morning warm-up phase (Blocks aggressive upstairs heating)\n    const isMorning = ctx.timeMode === 'morning' || ctx.hour < 8;\n\n    if (ctx.upstairs <= ctx.desired - 2.5 && !isMorning) {\n        // TIER 3: Upstairs is genuinely cold. Focus heat upstairs gently (Medium fan, not High).\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 3, 24); \n        fan = 'medium'; // Changed from 'high' to 'medium' for less noise\n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Very Cold)'; \n        bypassQuietFan = true;\n    } else if (needsHeat(ctx.downstairs, dnStop, weatherBoost > 0 ? 0.2 : 0)) {\n        // TIER 2: Downstairs standard heating (Primary focus in the morning)\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 1 + weatherBoost, ctx.desired + 2.5); \n        fan = 'medium'; \n        swing = 'fixedBottom';\n        reason = 'Winter Heating DN ' + ctx.downstairs.toFixed(1) + '→' + dnTarget + (ctx.preBedCoast ? ' (coast)' : '');\n    } else if (needsHeat(ctx.upstairs, ctx.desired - 0.5)) {\n        // TIER 1: Upstairs gentle top-up\n        action = 'heat'; \n        setpoint = ctx.desired; \n        fan = 'low'; \n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Gentle)';\n    } else {\n        // OVERHEAT HANDLING: Just turn it off. Let the winter air cool the house naturally.\n        action = 'off'; reason = 'Temp OK (Winter / Coasting)';\n    }\n}\n\n// --- SWING OVERRIDE ---\n// Protects critical modes from being overridden by Home Assistant inputs\nconst isSafetyMode = ['SAFETY HIGH', 'DOG SAFETY', 'Winter Heating (Upstairs Very Cold)'].includes(reason);\nif (ctx.swingOR && ctx.swingOR !== 'auto' && !isSafetyMode) {\n    swing = ctx.swingOR;\n}\n\n// --- QUIET FAN OVERRIDE ---\nif (ctx.isQuietFan && action !== 'off' && !bypassQuietFan) {\n    fan = 'low';\n    reason += ' (Quiet Fan Active)';\n}\n\n// 3. PERSISTENCE\nif (action !== ctx.lastAction) { \n    flow.set('lastHPAction', action); \n    flow.set('lastHPActionTime', ctx.now); \n}\nsetpoint = Math.round(setpoint);\nflow.set('heatpumpAction', action);\nflow.set('targetTemp', setpoint);\nflow.set('fanlevel', fan);\nflow.set('swing', swing);\nflow.set('controlReason', reason);\n\nconst hp = { action: action, reason: reason, setpoint: setpoint, fan: fan, swing: swing };\nconst stateMsg = { ctx: ctx, hp: hp, force: force };\n\n// 4. AUTO-RESET & DEBOUNCE\nconst currentContextState = ctx.homeMode + (ctx.manualOR || '');\nif (flow.get('lastContextState') !== currentContextState || msg.payload === 'reset') {\n    flow.set('lastContextState', currentContextState);\n    flow.set('lastSensiboHash', '');\n}\n\nconst on = action !== 'off';\nconst cmd = {\n    topic: 'sensibo',\n    on: on,\n    mode: on ? action : 'heat',\n    targetTemperature: setpoint,\n    fanlevel: fan,\n    swing: swing,\n    hpAction: action,\n    hpReason: reason\n};\nconst sensiboGeneration = flow.get('sensiboGeneration') || 0;\ncmd.cmdHash = (on ? `ON-${cmd.mode}-${cmd.targetTemperature}-${cmd.fanlevel}-${cmd.swing}` : 'OFF') + `-${sensiboGeneration}`;\nconst lastHash = flow.get('lastSensiboHash') || '';\n\nif (cmd.cmdHash !== lastHash || msg.payload === 'force') {\n    flow.set('lastSensiboHash', cmd.cmdHash);\n    node.status({ fill: action === 'heat' ? 'red' : (action === 'cool' ? 'blue' : 'grey'), shape: 'dot', text: reason });\n    return [cmd, stateMsg, on ? RED.util.cloneMessage(cmd) : null];\n}\n\nnode.status({ fill: \"grey\", shape: \"ring\", text: \"Holding: \" + reason });\nreturn [null, stateMsg, null];",
+        "func": "// CORE RULES ENGINE (heat pump)\n// Outputs:\n//   1. Sensibo command  – only when the command changed (→ Sensibo queue)\n//   2. State            – every cycle (→ UI + Mill Controller)\n//   3. Re-assert        – every ON command, re-sent once 60s later if still current (disabled at night/sleep)\n\n// 1. CONTEXT & SAFETY\nconst ctx = msg.ctx;\nconst force = msg.payload === 'reset' || msg.payload === 'force';\n\nconst isBlocked = ['visitor', 'guest', 'manual'].includes(ctx.homeMode) || ctx.manualMode || ctx.visitorMode;\nif (isBlocked) {\n    const enteringBlocked = flow.get('sensiboBlocked') !== true;\n    if (enteringBlocked) {\n        flow.set('sensiboGeneration', (flow.get('sensiboGeneration') || 0) + 1);\n    }\n    flow.set('sensiboBlocked', true);\n    flow.set('lastSensiboHash', '');\n    flow.set('controlReason', 'BLOCKED'); \n    flow.set('heatpumpAction', 'paused'); \n    node.status({ fill: 'yellow', shape: 'ring', text: 'BLOCKED (remote in control)' });\n    return [enteringBlocked ? { reset: true } : null, { ctx: ctx, hp: { action: 'paused', reason: 'BLOCKED' }, force: force }, enteringBlocked ? { reset: true } : null];\n}\nif (flow.get('sensiboBlocked')) {\n    flow.set('sensiboBlocked', false);\n    flow.set('lastSensiboHash', '');\n}\n\n// --- PREDICTIVE WEATHER BOOST ---\nlet weatherBoost = 0;\nconst lowestForecast = Math.min(ctx.outside, ctx.out1h, ctx.out6h);\n\nif (!ctx.isNightHours && !ctx.isBedtimeMode) {\n    if (lowestForecast < 10) {\n        weatherBoost = 1.0;\n    } else if (lowestForecast < 15) {\n        weatherBoost = 0.5;\n    }\n}\n// ---------------------------------\n\n// 2. CORE LOGIC\nlet action = 'off', setpoint = ctx.desired, fan = 'low', swing = 'fixedBottom', reason = '';\nlet bypassQuietFan = false; // Flag to allow high fan during emergencies\n\nconst dogMax = ctx.dogMaxTemp;\nconst isCooling = ctx.lastAction === 'cool';\n\n// Hysteresis: start below tgt-0.5 (earlier by startEarly), stop at tgt+0.2.\nconst HEAT_START = 0.5, HEAT_STOP = 0.2;\nconst needsHeat = (t, tgt, startEarly) => {\n    return ctx.lastAction === 'heat' ? (t < tgt + HEAT_STOP) : (t < tgt - HEAT_START + (startEarly || 0));\n};\n\nconst upstairsDelta = ctx.upstairs - ctx.desired;\nconst downstairsDelta = ctx.downstairs - ctx.desired;\n\n// LOGIC TREE\nif (ctx.manualOR && ctx.manualOR !== 'auto') {\n    action = ctx.manualOR === 'on' ? (ctx.isSummer ? 'cool' : 'heat') : ctx.manualOR;\n    reason = 'Manual OVR: ' + action;\n} else if (ctx.upstairs > 30 || ctx.downstairs > 30) {\n    action = 'cool'; setpoint = 22; fan = 'high'; swing = 'fixedBottom'; reason = 'SAFETY HIGH'; bypassQuietFan = true;\n} else if (ctx.upstairs >= dogMax) {\n    action = 'cool'; setpoint = 20; fan = 'high'; swing = 'fixedTop'; reason = 'DOG SAFETY'; bypassQuietFan = true;\n} else if (ctx.isBedtimeMode) {\n    // --- BEDTIME MODE (20:30-22:00 or Mode === 'sleep') ---\n    const bedTgt = ctx.bedtime;\n    const dnOver = ctx.downstairs - bedTgt;\n    const upOver = ctx.upstairs - bedTgt;\n    const isSleepMode = ctx.homeMode === 'sleep';\n\n    if (!ctx.isSummer) {\n        // Let cold outdoor air cool the house naturally; only assist if really warm AND not already drifting down\n        const startMargin = ctx.outside < 12 ? 2.0 : 1.2;\n        const alreadyDropping = ctx.dnTrend <= -0.3;\n        const winterCoolDn = isCooling ? (dnOver > 0.3) : (dnOver > startMargin && !alreadyDropping);\n\n        if (winterCoolDn) {\n            action = 'cool';\n            setpoint = Math.max(bedTgt, 18);\n            fan = 'low';\n            swing = 'fixedBottom';\n            reason = 'Winter Bedtime Gentle Cool DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt;\n        } else if (!ctx.tvActive && !isSleepMode && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n            action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n        } else {\n            action = 'off'; reason = isSleepMode ? 'Sleep Mode Idle' : 'Pre-Bedtime Coasting';\n        }\n    } else {\n        // Summer pre-bedtime cooling (high fan forbidden when Mode === 'sleep')\n        const preBedCoolDn = isCooling ? dnOver > -0.3 : dnOver > 0.5;\n        const preBedCoolUp = (isCooling ? upOver > 1.5 : upOver > 2.5) && dnOver > -0.3;\n\n        if (preBedCoolDn) {\n            action = 'cool'; swing = 'fixedBottom';\n            setpoint = dnOver > 2 ? 16 : (dnOver > 1 ? 17 : 18);\n            fan = dnOver > 1.5 ? 'high' : (dnOver > 0.5 ? 'medium' : 'low');\n            if ((ctx.tvActive || isSleepMode) && fan === 'high') fan = 'medium';\n            bypassQuietFan = dnOver > 1.5 && !isSleepMode;\n            reason = (dnOver > 1.5 ? 'Pre-Bedtime Rapid Cool' : 'Pre-Bedtime Cool') + ' DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt;\n        } else if (preBedCoolUp) {\n            action = 'cool'; setpoint = 19; fan = 'low'; swing = 'fixedTop';\n            reason = 'Pre-Bedtime Cool UP ' + ctx.upstairs.toFixed(1);\n        } else if (!ctx.tvActive && !isSleepMode && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n            action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n        } else {\n            action = 'off'; reason = isSleepMode ? 'Sleep Mode Idle' : 'Pre-Bedtime Idle';\n        }\n    }\n} else if (ctx.isNightHours) {\n    // --- NIGHT MODE (22:00 onwards) ---\n    // Stays silent/off overnight so the heat pump does not beep; >30°C and dogMaxTemp rules above still protect safety.\n    action = 'off';\n    reason = 'Night Mode Idle (Silent)';\n} else if (ctx.isSummer) {\n    // --- SUMMER MODE ---\n    if (downstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 18; fan = 'high'; swing = 'fixedBottom'; reason = 'Summer Cooling (Downstairs Hot)'; bypassQuietFan = true;\n    } else if (upstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 20; fan = 'medium'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Med)';\n    } else if (upstairsDelta >= (isCooling ? 0.5 : 1.0)) {\n        action = 'cool'; setpoint = 21; fan = 'low'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Low)';\n    } else if (needsHeat(ctx.downstairs, ctx.desired - 0.5)) {\n        action = 'heat'; setpoint = ctx.desired + 1; fan = 'medium'; reason = 'Summer Heating (Cold Forecast)';\n    } else {\n        action = 'off'; reason = 'Temp OK (Summer)';\n    }\n} else {\n    // --- WINTER / WFH MODE ---\n    const dnTarget = ctx.preBedCoast ? Math.min(ctx.desired, ctx.bedtime + 1) : ctx.desired;\n    const solarGain = ctx.cloud < 40 && ctx.hour >= 9 && ctx.hour < 16;\n    const dnStop = dnTarget - ((solarGain || ctx.dnTrend > 0.5) ? 0.3 : 0);\n    \n    // Check if we are in the morning warm-up phase (Blocks aggressive upstairs heating)\n    const isMorning = ctx.timeMode === 'morning' || ctx.hour < 8;\n\n    if (ctx.upstairs <= ctx.desired - 2.5 && !isMorning) {\n        // TIER 3: Upstairs is genuinely cold. Focus heat upstairs gently (Medium fan, not High).\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 3, 24); \n        fan = 'medium';\n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Very Cold)'; \n        bypassQuietFan = true;\n    } else if (needsHeat(ctx.downstairs, dnStop, weatherBoost > 0 ? 0.2 : 0)) {\n        // TIER 2: Downstairs standard heating (Primary focus in the morning)\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 1 + weatherBoost, ctx.desired + 2.5); \n        fan = 'medium'; \n        swing = 'fixedBottom';\n        reason = 'Winter Heating DN ' + ctx.downstairs.toFixed(1) + '→' + dnTarget + (ctx.preBedCoast ? ' (coast)' : '');\n    } else if (needsHeat(ctx.upstairs, ctx.desired - 0.5)) {\n        // TIER 1: Upstairs gentle top-up\n        action = 'heat'; \n        setpoint = ctx.desired; \n        fan = 'low'; \n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Gentle)';\n    } else {\n        // OVERHEAT HANDLING: Just turn it off. Let the winter air cool the house naturally.\n        action = 'off'; reason = 'Temp OK (Winter / Coasting)';\n    }\n}\n\n// --- SWING OVERRIDE ---\nconst isSafetyMode = ['SAFETY HIGH', 'DOG SAFETY', 'Winter Heating (Upstairs Very Cold)'].includes(reason);\nif (ctx.swingOR && ctx.swingOR !== 'auto' && !isSafetyMode) {\n    swing = ctx.swingOR;\n}\n\n// --- SLEEP & QUIET FAN OVERRIDES ---\nif (ctx.homeMode === 'sleep' && fan === 'high' && !['SAFETY HIGH', 'DOG SAFETY'].includes(reason)) {\n    fan = 'medium';\n}\nif (ctx.isQuietFan && action !== 'off' && !bypassQuietFan) {\n    fan = 'low';\n    reason += ' (Quiet Fan Active)';\n}\n\n// 3. PERSISTENCE\nif (action !== ctx.lastAction) { \n    flow.set('lastHPAction', action); \n    flow.set('lastHPActionTime', ctx.now); \n}\nsetpoint = Math.round(setpoint);\nflow.set('heatpumpAction', action);\nflow.set('targetTemp', setpoint);\nflow.set('fanlevel', fan);\nflow.set('swing', swing);\nflow.set('controlReason', reason);\n\nconst hp = { action: action, reason: reason, setpoint: setpoint, fan: fan, swing: swing };\nconst stateMsg = { ctx: ctx, hp: hp, force: force };\n\n// 4. AUTO-RESET & DEBOUNCE\n// Do NOT clear lastSensiboHash on homeMode changes, otherwise switching to 'sleep' re-sends OFF and beeps.\nif (msg.payload === 'reset') {\n    flow.set('lastSensiboHash', '');\n}\n\nconst on = action !== 'off';\nconst cmd = {\n    topic: 'sensibo',\n    on: on,\n    mode: on ? action : 'heat',\n    targetTemperature: setpoint,\n    fanlevel: fan,\n    swing: swing,\n    hpAction: action,\n    hpReason: reason\n};\nconst sensiboGeneration = flow.get('sensiboGeneration') || 0;\ncmd.cmdHash = (on ? `ON-${cmd.mode}-${cmd.targetTemperature}-${cmd.fanlevel}-${cmd.swing}` : 'OFF') + `-${sensiboGeneration}`;\nconst lastHash = flow.get('lastSensiboHash') || '';\n\nif (cmd.cmdHash !== lastHash || msg.payload === 'force') {\n    flow.set('lastSensiboHash', cmd.cmdHash);\n    node.status({ fill: action === 'heat' ? 'red' : (action === 'cool' ? 'blue' : 'grey'), shape: 'dot', text: reason });\n    const allowReassert = on && !ctx.isNightHours && ctx.homeMode !== 'sleep';\n    return [cmd, stateMsg, allowReassert ? RED.util.cloneMessage(cmd) : null];\n}\n\nnode.status({ fill: \"grey\", shape: \"ring\", text: \"Holding: \" + reason });\nreturn [null, stateMsg, null];",
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
