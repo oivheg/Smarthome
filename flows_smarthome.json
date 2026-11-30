@@ -119,14 +119,6 @@
         "env": []
     },
     {
-        "id": "189409faf8842877",
-        "type": "tab",
-        "label": "TemperatureControllV2",
-        "disabled": false,
-        "info": "## Temperature Control V2 - Simplified\n\n### Zones\n- Winter heating: Focus DOWNSTAIRS\n- Summer cooling: Focus UPSTAIRS\n- Bedtime: Cool DOWNSTAIRS to 19°C\n\n### Modes\n- HOME: Maintain desiredTemp\n- AWAY: Save energy (20°C), pre-heat at 15:00\n- SLEEP: 19°C then OFF\n\n### Schedule\n- Weekday morning: 06:30\n- Weekend morning: 08:00\n- Bedtime prep: 20:30 (if TV off)\n- Night: 22:00 OFF",
-        "env": []
-    },
-    {
         "id": "6a77c00f79a19693",
         "type": "tab",
         "label": "Presence Detection",
@@ -140,6 +132,14 @@
         "label": "Bathroom",
         "disabled": false,
         "info": "",
+        "env": []
+    },
+    {
+        "id": "93f61741f3d55438",
+        "type": "tab",
+        "label": "TemperatureControllV2",
+        "disabled": false,
+        "info": "## Temperature Control V2 - Simplified\n\n### Zones\n- Winter heating: Focus DOWNSTAIRS\n- Summer cooling: Focus UPSTAIRS\n- Bedtime: Cool DOWNSTAIRS to 19°C\n\n### Modes\n- HOME: Maintain desiredTemp\n- AWAY: Save energy (20°C), pre-heat at 15:00\n- SLEEP: 19°C then OFF\n\n### Schedule\n- Weekday morning: 06:30\n- Weekend morning: 08:00\n- Bedtime prep: 20:30 (if TV off)\n- Night: 22:00 OFF",
         "env": []
     },
     {
@@ -171,6 +171,10 @@
                     {
                         "id": "43b19fa498d68b02",
                         "port": 1
+                    },
+                    {
+                        "id": "f535eb4711f7434a",
+                        "port": 0
                     }
                 ]
             }
@@ -188,6 +192,11 @@
             },
             {
                 "name": "ignore_state",
+                "type": "bool",
+                "value": "false"
+            },
+            {
+                "name": "ignore_away",
                 "type": "bool",
                 "value": "false"
             }
@@ -1523,181 +1532,6 @@
         "h": 142
     },
     {
-        "id": "e03c22601cc318e1",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "⚙️ Configuration",
-        "style": {
-            "fill": "#e3f2fd",
-            "label": true
-        },
-        "nodes": [
-            "0551d72dccc90f9b",
-            "22b6d06a6ada48b7"
-        ],
-        "x": 94,
-        "y": 39,
-        "w": 432,
-        "h": 82
-    },
-    {
-        "id": "c15f8d1bde3e4d99",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "📥 Temperature Inputs",
-        "style": {
-            "fill": "#c8e6c9",
-            "label": true
-        },
-        "nodes": [
-            "0a3b56fe7e18c0d1",
-            "1c341801efd5fc1f",
-            "f5d4e138dad05cb5",
-            "73c674f990fa0904",
-            "24f4dc99818ef650",
-            "27b7c6d1a8d92a17",
-            "5min00aa11bb22cc"
-        ],
-        "x": 34,
-        "y": 219,
-        "w": 612,
-        "h": 302
-    },
-    {
-        "id": "fb4d535274ae6266",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "❄️ Heat Pump Control",
-        "style": {
-            "fill": "#e1f5fe",
-            "label": true
-        },
-        "nodes": [
-            "00fb06d15a8d5259",
-            "sensibo_queue_001",
-            "sensibo_reassert_001",
-            "sensibo_current_001"
-        ],
-        "x": 774,
-        "y": 659,
-        "w": 492,
-        "h": 122
-    },
-    {
-        "id": "c6d89bb6766b3bd0",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "🔥 Mill Heater Control",
-        "style": {
-            "fill": "#ffccbc",
-            "label": true
-        },
-        "nodes": [
-            "3a8c7d56155ca2ee",
-            "187fbdccd7e3333d"
-        ],
-        "x": 794,
-        "y": 779,
-        "w": 492,
-        "h": 82
-    },
-    {
-        "id": "15b9c68154d48bdf",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "📊 UI Dashboard",
-        "style": {
-            "fill": "#f3e5f5",
-            "label": true
-        },
-        "nodes": [
-            "291aa7bea3cc6663",
-            "1675533c7dac75c9",
-            "09212714c088da95",
-            "361d83874edb234e",
-            "4766e46dc959b513",
-            "bdfd9ad559553eb4",
-            "ab85c4f6a79a70c0",
-            "3d33e3f7468bce6b",
-            "5b4c9163fde54aac",
-            "68819997e58ffb60",
-            "e9f35063f9b25eda",
-            "b3803e98ef8de25f",
-            "744c985b060fa1ee",
-            "a63adc0bcd302284",
-            "5bd59f269f732544",
-            "7970dddc491fc5fc",
-            "105e63c0b34fd0ee",
-            "b74868338c677221",
-            "35a56eeef425c9d7",
-            "26174b0d06301935",
-            "bb176951ec72f7f9",
-            "5d1e3f3531e370d6",
-            "f2d1557167d15045",
-            "swing_btn_up_001",
-            "swing_btn_down_001",
-            "swing_btn_auto_001",
-            "swing_set_001",
-            "swing_clear_001",
-            "6d0c2b6b4cb3ff5a",
-            "7fe3530efb93c127",
-            "66c3edfbc823bbf1",
-            "mill_input_001",
-            "mill_disp_001",
-            "season_disp_001",
-            "27045e7a26327303",
-            "d1364b187eebfdb0",
-            "bc01c1ee412d258d",
-            "6e3a8416aea99792",
-            "0a6742660d82656c"
-        ],
-        "x": 734,
-        "y": 79,
-        "w": 1452,
-        "h": 442
-    },
-    {
-        "id": "03c4eca16c6608a9",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "📺 TV Standby Watcher",
-        "style": {
-            "fill": "#e8eaf6",
-            "label": true
-        },
-        "nodes": [
-            "54a8a5e0102d437e",
-            "997c7708e93ccdec",
-            "0e22b9349e2d4f47"
-        ],
-        "x": 104,
-        "y": 899,
-        "w": 482,
-        "h": 82
-    },
-    {
-        "id": "373af117a783f7e4",
-        "type": "group",
-        "z": "189409faf8842877",
-        "name": "🔍 Debug",
-        "style": {
-            "fill": "#fce4ec",
-            "label": true
-        },
-        "nodes": [
-            "20f91b09a7274086",
-            "99e6f1051b2095be",
-            "498360f6e046e829",
-            "65cece8810c42c21",
-            "1308a1fc98457819",
-            "cc3af6e664f36d6b"
-        ],
-        "x": 1334,
-        "y": 699,
-        "w": 822,
-        "h": 162
-    },
-    {
         "id": "f36c921c7f424de5",
         "type": "group",
         "z": "6a77c00f79a19693",
@@ -1783,22 +1617,197 @@
         "h": 202
     },
     {
-        "id": "d97117a1dc66902a",
+        "id": "a48bf9b40640e202",
         "type": "group",
-        "z": "189409faf8842877",
+        "z": "93f61741f3d55438",
+        "name": "⚙️ Configuration",
+        "style": {
+            "fill": "#e3f2fd",
+            "label": true
+        },
+        "nodes": [
+            "30a8f9a7b1b30b37",
+            "8610eff27bf2e4ad"
+        ],
+        "x": 94,
+        "y": 39,
+        "w": 432,
+        "h": 82
+    },
+    {
+        "id": "cbcdc47557438b27",
+        "type": "group",
+        "z": "93f61741f3d55438",
+        "name": "📥 Temperature Inputs",
+        "style": {
+            "fill": "#c8e6c9",
+            "label": true
+        },
+        "nodes": [
+            "967c67ed6936926d",
+            "64dd0fd84e556ab7",
+            "37467325c46967b5",
+            "a661b6e56164d516",
+            "d546a8eae898f0f7",
+            "413e9ddeaff7ff09",
+            "94f459dcb2a3c3e4"
+        ],
+        "x": 34,
+        "y": 219,
+        "w": 612,
+        "h": 302
+    },
+    {
+        "id": "04dd491738954536",
+        "type": "group",
+        "z": "93f61741f3d55438",
+        "name": "❄️ Heat Pump Control",
+        "style": {
+            "fill": "#e1f5fe",
+            "label": true
+        },
+        "nodes": [
+            "25ecaf1c1cedfdf7",
+            "8abf9b9560e16f55",
+            "c0be23b432a6dc5b",
+            "94de1a47e81b46f5"
+        ],
+        "x": 774,
+        "y": 659,
+        "w": 492,
+        "h": 122
+    },
+    {
+        "id": "8abb9bb79a483665",
+        "type": "group",
+        "z": "93f61741f3d55438",
+        "name": "🔥 Mill Heater Control",
+        "style": {
+            "fill": "#ffccbc",
+            "label": true
+        },
+        "nodes": [
+            "e7e67cce545c50a0",
+            "778c5b0bcdb03f91"
+        ],
+        "x": 794,
+        "y": 779,
+        "w": 492,
+        "h": 82
+    },
+    {
+        "id": "1a7de8f831bb8450",
+        "type": "group",
+        "z": "93f61741f3d55438",
+        "name": "📊 UI Dashboard",
+        "style": {
+            "fill": "#f3e5f5",
+            "label": true
+        },
+        "nodes": [
+            "9ed50ee3e7138a72",
+            "484afb9b50293915",
+            "370f5c38eaf1114a",
+            "ea9996302e4e6e2a",
+            "fd7fa40c1eb9e351",
+            "83731f868e8fa486",
+            "3cc550febb728585",
+            "deef83fbed84fbc1",
+            "ebe33a45bb9db9fd",
+            "24e656eaecf62a7e",
+            "80e6c0cfed8ded23",
+            "ef6f14295db2769f",
+            "9cd3e389ab3f3416",
+            "720f369e3cdd565a",
+            "a1835194ef99e4a5",
+            "66cea975688fab3a",
+            "85b665c06aaaf113",
+            "3a4a2161a5d640a7",
+            "782f52393eb0dd69",
+            "1dab6cec88f6c090",
+            "e7dad0ed8f4da24c",
+            "c7a70a339720df80",
+            "7a6977df62eb1b7a",
+            "fa8dae68111209c2",
+            "3ae7d7a82382b824",
+            "de62c39a21437c44",
+            "dab4a17b21588dcf",
+            "de3a5934c9b33469",
+            "204e3b629a63f7ef",
+            "bce7c8a00a334868",
+            "7565a5e6a586280f",
+            "4bb5127eacdc6559",
+            "16ee95712834eff5",
+            "373faf6483b36a70",
+            "4368b08534ec2470",
+            "b3dedb69b46ffcec",
+            "f5dc5def6cf9682d",
+            "77f20bf2e3bd7a6c",
+            "22bf5f6f7c83a7f7"
+        ],
+        "x": 734,
+        "y": 79,
+        "w": 1452,
+        "h": 442
+    },
+    {
+        "id": "8f07b2613bc72c6d",
+        "type": "group",
+        "z": "93f61741f3d55438",
+        "name": "📺 TV Standby Watcher",
+        "style": {
+            "fill": "#e8eaf6",
+            "label": true
+        },
+        "nodes": [
+            "b40c850a3a1be72c",
+            "356ed2a0bb8a913c",
+            "3a1bbe0af398a7aa"
+        ],
+        "x": 104,
+        "y": 899,
+        "w": 482,
+        "h": 82
+    },
+    {
+        "id": "906c761c1971cf91",
+        "type": "group",
+        "z": "93f61741f3d55438",
+        "name": "🔍 Debug",
+        "style": {
+            "fill": "#fce4ec",
+            "label": true
+        },
+        "nodes": [
+            "758d08ebb984dca3",
+            "a5729520f8bbb620",
+            "e34234267cef4625",
+            "21d33640bc61f324",
+            "6a1026bd2f8cbb15",
+            "3e9759edba301d5b"
+        ],
+        "x": 1334,
+        "y": 699,
+        "w": 822,
+        "h": 162
+    },
+    {
+        "id": "eccde19601e7e192",
+        "type": "group",
+        "z": "93f61741f3d55438",
         "name": "🧠 Control Logic",
         "style": {
             "fill": "#ffecb3",
             "label": true
         },
         "nodes": [
-            "9121b3fbb51f781e",
-            "492258646c12c886",
-            "3d88ac222d635b1e",
-            "9380619e855a7649",
-            "dd4a7af8e91d6a9a",
-            "b306055a7b2b1708",
-            "2eb3560ab590e2bb"
+            "069481a4f1a3b436",
+            "9a89f09fedee0d36",
+            "e1361ad45c8ac2a1",
+            "5bd1ef3b27ce59cd",
+            "e4cb2e3fe04cc857",
+            "dcbeaa616869b3e4",
+            "ccb62e4a23a30d15"
         ],
         "x": 44,
         "y": 599,
@@ -2415,7 +2424,7 @@
         "y": 280,
         "wires": [
             [
-                "8cb427269bc18d77"
+                "f535eb4711f7434a"
             ],
             []
         ]
@@ -2441,6 +2450,33 @@
         "y": 180,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "f535eb4711f7434a",
+        "type": "switch",
+        "z": "94ff8f0f.02c5a",
+        "name": "ignore_away",
+        "property": "ignore_away",
+        "propertyType": "env",
+        "rules": [
+            {
+                "t": "false"
+            },
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 1190,
+        "y": 220,
+        "wires": [
+            [],
+            [
+                "8cb427269bc18d77"
+            ]
         ]
     },
     {
@@ -9290,6 +9326,11 @@
             },
             {
                 "name": "ignore_state",
+                "value": "true",
+                "type": "bool"
+            },
+            {
+                "name": "ignore_away",
                 "value": "true",
                 "type": "bool"
             }
@@ -21293,2105 +21334,6 @@
         ]
     },
     {
-        "id": "0551d72dccc90f9b",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "e03c22601cc318e1",
-        "name": "Startup",
-        "props": [],
-        "repeat": "",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "2",
-        "topic": "",
-        "x": 200,
-        "y": 80,
-        "wires": [
-            [
-                "22b6d06a6ada48b7"
-            ]
-        ]
-    },
-    {
-        "id": "0a3b56fe7e18c0d1",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "name": "Every 2 min",
-        "props": [],
-        "repeat": "120",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "5",
-        "topic": "",
-        "x": 150,
-        "y": 320,
-        "wires": [
-            [
-                "73c674f990fa0904"
-            ]
-        ]
-    },
-    {
-        "id": "73c674f990fa0904",
-        "type": "sensibo in",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "sensiboAPI": "8500b44945f22748",
-        "name": "Get Temps",
-        "pod": "VfTc6vFm",
-        "getconfig": true,
-        "getACState": false,
-        "polltime": "0",
-        "x": 320,
-        "y": 320,
-        "wires": [
-            [
-                "f5d4e138dad05cb5"
-            ]
-        ]
-    },
-    {
-        "id": "f5d4e138dad05cb5",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "name": "Store Indoor Temps",
-        "rules": [
-            {
-                "t": "set",
-                "p": "upstairsTemp",
-                "pt": "flow",
-                "to": "$number(result.measurements.temperature) ? result.measurements.temperature : 20",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "downstairsTemp",
-                "pt": "flow",
-                "to": "$number(result.motionSensors[0].measurements.temperature) ? result.motionSensors[0].measurements.temperature : 20",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 520,
-        "y": 320,
-        "wires": [
-            [
-                "744c985b060fa1ee"
-            ]
-        ]
-    },
-    {
-        "id": "24f4dc99818ef650",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "name": "Hourly",
-        "props": [],
-        "repeat": "",
-        "crontab": "0 * * * *",
-        "once": true,
-        "onceDelay": "10",
-        "topic": "",
-        "x": 140,
-        "y": 380,
-        "wires": [
-            [
-                "27b7c6d1a8d92a17"
-            ]
-        ]
-    },
-    {
-        "id": "5min00aa11bb22cc",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "name": "Every 5 min Refresh",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "300",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "30",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 180,
-        "y": 260,
-        "wires": [
-            [
-                "73c674f990fa0904"
-            ]
-        ]
-    },
-    {
-        "id": "27b7c6d1a8d92a17",
-        "type": "weather data",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "yrconfig": "5917da18bf053368",
-        "latitude": "58.87981",
-        "longitude": "5.7629",
-        "forecastType": "compact",
-        "name": "Yr Weather",
-        "x": 370,
-        "y": 380,
-        "wires": [
-            [
-                "1c341801efd5fc1f"
-            ]
-        ]
-    },
-    {
-        "id": "0e22b9349e2d4f47",
-        "type": "switch",
-        "z": "189409faf8842877",
-        "g": "03c4eca16c6608a9",
-        "name": "After 20:00?",
-        "property": "$number($fromMillis($millis(), '[H]')) >= 20",
-        "propertyType": "jsonata",
-        "rules": [
-            {
-                "t": "true"
-            }
-        ],
-        "checkall": "false",
-        "repair": false,
-        "outputs": 1,
-        "x": 490,
-        "y": 940,
-        "wires": [
-            [
-                "2eb3560ab590e2bb"
-            ]
-        ]
-    },
-    {
-        "id": "744c985b060fa1ee",
-        "type": "link out",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "→ Control Logic",
-        "mode": "link",
-        "links": [
-            "9121b3fbb51f781e"
-        ],
-        "x": 1055,
-        "y": 280,
-        "wires": []
-    },
-    {
-        "id": "00fb06d15a8d5259",
-        "type": "sensibo send",
-        "z": "189409faf8842877",
-        "g": "fb4d535274ae6266",
-        "sensiboAPI": "8500b44945f22748",
-        "name": "Send to Sensibo",
-        "pod": "VfTc6vFm",
-        "podSelector": "",
-        "x": 1160,
-        "y": 700,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "sensibo_queue_001",
-        "type": "delay",
-        "z": "189409faf8842877",
-        "g": "fb4d535274ae6266",
-        "name": "Sensibo queue (1 / 15s)",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "15",
-        "rateUnits": "second",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": false,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 910,
-        "y": 700,
-        "wires": [
-            [
-                "sensibo_current_001"
-            ]
-        ]
-    },
-    {
-        "id": "sensibo_reassert_001",
-        "type": "trigger",
-        "z": "189409faf8842877",
-        "g": "fb4d535274ae6266",
-        "name": "Re-assert latest after 60s",
-        "op1": "",
-        "op2": "",
-        "op1type": "nul",
-        "op2type": "payl",
-        "duration": "60",
-        "extend": true,
-        "overrideDelay": false,
-        "units": "s",
-        "reset": "",
-        "bytopic": "all",
-        "topic": "topic",
-        "outputs": 1,
-        "x": 910,
-        "y": 740,
-        "wires": [
-            [
-                "sensibo_queue_001"
-            ]
-        ]
-    },
-    {
-        "id": "sensibo_current_001",
-        "type": "switch",
-        "z": "189409faf8842877",
-        "g": "fb4d535274ae6266",
-        "name": "Still current cmd?",
-        "property": "cmdHash",
-        "propertyType": "msg",
-        "rules": [
-            {
-                "t": "eq",
-                "v": "lastSensiboHash",
-                "vt": "flow"
-            }
-        ],
-        "checkall": "true",
-        "repair": false,
-        "outputs": 1,
-        "x": 1150,
-        "y": 740,
-        "wires": [
-            [
-                "00fb06d15a8d5259"
-            ]
-        ]
-    },
-    {
-        "id": "3a8c7d56155ca2ee",
-        "type": "api-call-service",
-        "z": "189409faf8842877",
-        "g": "c6d89bb6766b3bd0",
-        "name": "Mill Set Temp",
-        "server": "c8d8b6d992397cb8",
-        "version": 7,
-        "debugenabled": false,
-        "action": "climate.set_temperature",
-        "floorId": [],
-        "areaId": [],
-        "deviceId": [
-            "5a4e2f4e0df2023b5ff44b3687215459"
-        ],
-        "entityId": [],
-        "labelId": [],
-        "data": "",
-        "dataType": "json",
-        "mergeContext": "",
-        "mustacheAltTags": false,
-        "outputProperties": [],
-        "queue": "none",
-        "blockInputOverrides": false,
-        "domain": "climate",
-        "service": "set_temperature",
-        "x": 1180,
-        "y": 820,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "291aa7bea3cc6663",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Prep UI Data",
-        "rules": [
-            {
-                "t": "set",
-                "p": "upstairs",
-                "pt": "msg",
-                "to": "upstairsTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "downstairs",
-                "pt": "msg",
-                "to": "downstairsTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "outside",
-                "pt": "msg",
-                "to": "outsideTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "target",
-                "pt": "msg",
-                "to": "targetTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "reason",
-                "pt": "msg",
-                "to": "controlReason",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1690,
-        "y": 260,
-        "wires": [
-            [
-                "7970dddc491fc5fc",
-                "7fe3530efb93c127",
-                "a63adc0bcd302284",
-                "5bd59f269f732544",
-                "105e63c0b34fd0ee",
-                "b74868338c677221",
-                "35a56eeef425c9d7",
-                "bb176951ec72f7f9"
-            ]
-        ]
-    },
-    {
-        "id": "1675533c7dac75c9",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 3,
-        "width": "6",
-        "height": "1",
-        "name": "Status",
-        "label": "",
-        "format": "{{msg.reason}}",
-        "layout": "col-center",
-        "style": false,
-        "font": "",
-        "fontSize": 14,
-        "color": "#717171",
-        "className": "",
-        "x": 2070,
-        "y": 120,
-        "wires": []
-    },
-    {
-        "id": "09212714c088da95",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 14,
-        "width": "2",
-        "height": "1",
-        "name": "Upstairs",
-        "label": "Upstairs",
-        "format": "{{msg.upstairs}}°C",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "className": "",
-        "x": 2080,
-        "y": 160,
-        "wires": []
-    },
-    {
-        "id": "361d83874edb234e",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 15,
-        "width": "2",
-        "height": "1",
-        "name": "Downstairs",
-        "label": "Downstairs",
-        "format": "{{msg.downstairs}}°C",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "className": "",
-        "x": 2090,
-        "y": 200,
-        "wires": []
-    },
-    {
-        "id": "4766e46dc959b513",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 16,
-        "width": "2",
-        "height": "1",
-        "name": "Outside",
-        "label": "Outside",
-        "format": "{{msg.outside}}°C",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "className": "",
-        "x": 2080,
-        "y": 240,
-        "wires": []
-    },
-    {
-        "id": "bdfd9ad559553eb4",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 17,
-        "width": "2",
-        "height": "1",
-        "name": "Target",
-        "label": "Target",
-        "format": "{{msg.target}}°C",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "className": "",
-        "x": 2070,
-        "y": 280,
-        "wires": []
-    },
-    {
-        "id": "ab85c4f6a79a70c0",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 10,
-        "width": "2",
-        "height": "1",
-        "name": "Action",
-        "label": "Action",
-        "format": "{{flow.heatpumpAction}}",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "className": "",
-        "x": 2090,
-        "y": 320,
-        "wires": []
-    },
-    {
-        "id": "3d33e3f7468bce6b",
-        "type": "ui-text-input",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "Desired Temp",
-        "label": "Desired °C",
-        "order": 7,
-        "width": "2",
-        "height": "1",
-        "topic": "desiredTemp",
-        "topicType": "str",
-        "mode": "number",
-        "delay": "500",
-        "passthru": false,
-        "sendOnDelay": true,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "x": 840,
-        "y": 160,
-        "wires": [
-            [
-                "5b4c9163fde54aac"
-            ]
-        ]
-    },
-    {
-        "id": "5b4c9163fde54aac",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Store",
-        "rules": [
-            {
-                "t": "set",
-                "p": "desiredTemp",
-                "pt": "flow",
-                "to": "$number(payload)",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 990,
-        "y": 160,
-        "wires": [
-            [
-                "744c985b060fa1ee"
-            ]
-        ]
-    },
-    {
-        "id": "68819997e58ffb60",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "HEAT",
-        "label": "HEAT",
-        "order": 4,
-        "width": "1",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "#ff5722",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "heat",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "orange",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1190,
-        "y": 280,
-        "wires": [
-            [
-                "5d1e3f3531e370d6"
-            ]
-        ]
-    },
-    {
-        "id": "a1b2c3d4e5f60001",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "COOL",
-        "label": "COOL",
-        "order": 8,
-        "width": "1",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "#2196f3",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "cool",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "blue",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1110,
-        "y": 200,
-        "wires": [
-            [
-                "5d1e3f3531e370d6"
-            ]
-        ]
-    },
-    {
-        "id": "a1b2c3d4e5f60002",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "ON",
-        "label": "ON",
-        "order": 9,
-        "width": "1",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "#ff9800",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "on",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1110,
-        "y": 240,
-        "wires": [
-            [
-                "5d1e3f3531e370d6"
-            ]
-        ]
-    },
-    {
-        "id": "e9f35063f9b25eda",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "OFF",
-        "label": "OFF",
-        "order": 6,
-        "width": "1",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "#9e9e9e",
-        "className": "",
-        "icon": "mode_off_on",
-        "iconPosition": "left",
-        "payload": "off",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "red",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1190,
-        "y": 320,
-        "wires": [
-            [
-                "5d1e3f3531e370d6"
-            ]
-        ]
-    },
-    {
-        "id": "b3803e98ef8de25f",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "AUTO",
-        "label": "AUTO",
-        "order": 5,
-        "width": "2",
-        "height": "1",
-        "emulateClick": true,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "#4caf50",
-        "className": "",
-        "icon": "hdr_auto",
-        "iconPosition": "left",
-        "payload": "auto",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "yellow",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1190,
-        "y": 360,
-        "wires": [
-            [
-                "f2d1557167d15045"
-            ]
-        ]
-    },
-    {
-        "id": "5d1e3f3531e370d6",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Set Manual Mode",
-        "rules": [
-            {
-                "t": "set",
-                "p": "manualOverride",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1530,
-        "y": 300,
-        "wires": [
-            [
-                "27045e7a26327303",
-                "73c674f990fa0904"
-            ]
-        ]
-    },
-    {
-        "id": "f2d1557167d15045",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Clear Manual",
-        "rules": [
-            {
-                "t": "delete",
-                "p": "manualOverride",
-                "pt": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1510,
-        "y": 340,
-        "wires": [
-            [
-                "291aa7bea3cc6663",
-                "27045e7a26327303",
-                "73c674f990fa0904"
-            ]
-        ]
-    },
-    {
-        "id": "swing_btn_up_001",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "SWING UP",
-        "label": "↑ UP",
-        "order": 13,
-        "width": "1",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "Vanes UP - focus upstairs",
-        "color": "",
-        "bgcolor": "#9c27b0",
-        "className": "",
-        "icon": "arrow_circle_up",
-        "iconPosition": "left",
-        "payload": "fixedTop",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1210,
-        "y": 400,
-        "wires": [
-            [
-                "swing_set_001"
-            ]
-        ]
-    },
-    {
-        "id": "swing_btn_down_001",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "SWING DOWN",
-        "label": "↓ DOWN",
-        "order": 19,
-        "width": "1",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "Vanes DOWN - focus downstairs",
-        "color": "",
-        "bgcolor": "#673ab7",
-        "className": "",
-        "icon": "arrow_circle_down",
-        "iconPosition": "left",
-        "payload": "fixedBottom",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1240,
-        "y": 440,
-        "wires": [
-            [
-                "swing_set_001"
-            ]
-        ]
-    },
-    {
-        "id": "swing_btn_auto_001",
-        "type": "ui-button",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "SWING AUTO",
-        "label": "SWING AUTO",
-        "order": 18,
-        "width": "2",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "Auto swing based on temperature",
-        "color": "",
-        "bgcolor": "#607d8b",
-        "className": "",
-        "icon": "swap_calls",
-        "iconPosition": "left",
-        "payload": "auto",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 1200,
-        "y": 480,
-        "wires": [
-            [
-                "swing_clear_001"
-            ]
-        ]
-    },
-    {
-        "id": "swing_set_001",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Set Swing Override",
-        "rules": [
-            {
-                "t": "set",
-                "p": "swingOverride",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1530,
-        "y": 380,
-        "wires": [
-            [
-                "291aa7bea3cc6663",
-                "27045e7a26327303"
-            ]
-        ]
-    },
-    {
-        "id": "swing_clear_001",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Clear Swing Override",
-        "rules": [
-            {
-                "t": "delete",
-                "p": "swingOverride",
-                "pt": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1540,
-        "y": 420,
-        "wires": [
-            [
-                "291aa7bea3cc6663",
-                "27045e7a26327303"
-            ]
-        ]
-    },
-    {
-        "id": "54a8a5e0102d437e",
-        "type": "switch",
-        "z": "189409faf8842877",
-        "g": "03c4eca16c6608a9",
-        "name": "isStandBy changed?",
-        "property": "isStandBy",
-        "propertyType": "global",
-        "rules": [
-            {
-                "t": "true"
-            }
-        ],
-        "checkall": "false",
-        "repair": false,
-        "outputs": 1,
-        "x": 300,
-        "y": 940,
-        "wires": [
-            [
-                "0e22b9349e2d4f47"
-            ]
-        ]
-    },
-    {
-        "id": "20f91b09a7274086",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "373af117a783f7e4",
-        "name": "Check Status",
-        "props": [],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "x": 1450,
-        "y": 740,
-        "wires": [
-            [
-                "99e6f1051b2095be"
-            ]
-        ]
-    },
-    {
-        "id": "99e6f1051b2095be",
-        "type": "function",
-        "z": "189409faf8842877",
-        "g": "373af117a783f7e4",
-        "name": "Show All State",
-        "func": "msg.payload = {\n    temps: {\n        upstairs: flow.get('upstairsTemp'),\n        downstairs: flow.get('downstairsTemp'),\n        outside: flow.get('outsideTemp'),\n        desired: flow.get('desiredTemp'),\n        target: flow.get('targetTemp')\n    },\n    state: {\n        isSummer: flow.get('isSummer'),\n        timeMode: flow.get('timeMode'),\n        homeMode: global.get('Mode'),\n        isStandBy: global.get('isStandBy'),\n        heatpumpAction: flow.get('heatpumpAction'),\n        reason: flow.get('controlReason'),\n        fanlevel: flow.get('fanlevel'),\n        swing: flow.get('swing')\n\n    }\n};\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1610,
-        "y": 740,
-        "wires": [
-            [
-                "498360f6e046e829"
-            ]
-        ]
-    },
-    {
-        "id": "997c7708e93ccdec",
-        "type": "link in",
-        "z": "189409faf8842877",
-        "g": "03c4eca16c6608a9",
-        "name": "link in 2",
-        "links": [
-            "5e8d3398.55375c"
-        ],
-        "x": 145,
-        "y": 940,
-        "wires": [
-            [
-                "54a8a5e0102d437e"
-            ]
-        ]
-    },
-    {
-        "id": "a63adc0bcd302284",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "Prep UI Data",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "upstairsTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1890,
-        "y": 160,
-        "wires": [
-            [
-                "09212714c088da95"
-            ]
-        ]
-    },
-    {
-        "id": "5bd59f269f732544",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "downstairsTemp",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "downstairsTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1900,
-        "y": 200,
-        "wires": [
-            [
-                "361d83874edb234e"
-            ]
-        ]
-    },
-    {
-        "id": "7970dddc491fc5fc",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "controlReason",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "controlReason",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1900,
-        "y": 120,
-        "wires": [
-            [
-                "1675533c7dac75c9"
-            ]
-        ]
-    },
-    {
-        "id": "105e63c0b34fd0ee",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "outsideTemp",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "outsideTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1890,
-        "y": 240,
-        "wires": [
-            [
-                "4766e46dc959b513"
-            ]
-        ]
-    },
-    {
-        "id": "b74868338c677221",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "target",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "targetTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1870,
-        "y": 280,
-        "wires": [
-            [
-                "bdfd9ad559553eb4"
-            ]
-        ]
-    },
-    {
-        "id": "35a56eeef425c9d7",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "heatpumpAction",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "heatpumpAction",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1900,
-        "y": 320,
-        "wires": [
-            [
-                "ab85c4f6a79a70c0"
-            ]
-        ]
-    },
-    {
-        "id": "498360f6e046e829",
-        "type": "debug",
-        "z": "189409faf8842877",
-        "g": "373af117a783f7e4",
-        "name": "debug 3",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1810,
-        "y": 740,
-        "wires": []
-    },
-    {
-        "id": "26174b0d06301935",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 11,
-        "width": "2",
-        "height": "1",
-        "name": "FanLevel",
-        "label": "FanLevel",
-        "format": "{{flow.fanlevel}}",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 2100,
-        "y": 360,
-        "wires": []
-    },
-    {
-        "id": "bb176951ec72f7f9",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "fanlevel",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "fanlevel",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1880,
-        "y": 360,
-        "wires": [
-            [
-                "26174b0d06301935"
-            ]
-        ]
-    },
-    {
-        "id": "6515993b9c68afb1",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "desiredTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 940,
-        "y": 120,
-        "wires": [
-            [
-                "3d33e3f7468bce6b"
-            ]
-        ]
-    },
-    {
-        "id": "6d0c2b6b4cb3ff5a",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 12,
-        "width": "2",
-        "height": "1",
-        "name": "Swing",
-        "label": "Swing",
-        "format": "{{flow.swing}}",
-        "layout": "row-left",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 2090,
-        "y": 400,
-        "wires": []
-    },
-    {
-        "id": "7fe3530efb93c127",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "fanlevel",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "swing",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1880,
-        "y": 400,
-        "wires": [
-            [
-                "6d0c2b6b4cb3ff5a"
-            ]
-        ]
-    },
-    {
-        "id": "66c3edfbc823bbf1",
-        "type": "ui-event",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "ui": "7f0c45a9432dc256",
-        "name": "",
-        "x": 1210,
-        "y": 120,
-        "wires": [
-            [
-                "291aa7bea3cc6663"
-            ]
-        ]
-    },
-    {
-        "id": "mill_input_001",
-        "type": "ui-text-input",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "name": "Mill Setpoint",
-        "label": "Mill max °C (active season)",
-        "order": 20,
-        "width": "2",
-        "height": "1",
-        "topic": "millSetpoint",
-        "topicType": "msg",
-        "mode": "number",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": false,
-        "sendOnDelay": true,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 850,
-        "y": 200,
-        "wires": [
-            [
-                "bc01c1ee412d258d"
-            ]
-        ]
-    },
-    {
-        "id": "mill_disp_001",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 2,
-        "width": "4",
-        "height": "1",
-        "name": "Mill Targets",
-        "label": "Mill targets",
-        "format": "Winter {{flow.millWinterTemp}}°C · Summer {{flow.millSummerTemp}}°C",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 14,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "x": 2090,
-        "y": 440,
-        "wires": []
-    },
-    {
-        "id": "season_disp_001",
-        "type": "ui-text",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "group": "f9c985920afe1003",
-        "order": 1,
-        "width": "2",
-        "height": "1",
-        "name": "Season",
-        "label": "Season",
-        "format": "{{flow.seasonLabel}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "x": 2100,
-        "y": 400,
-        "wires": []
-    },
-    {
-        "id": "65cece8810c42c21",
-        "type": "file in",
-        "z": "189409faf8842877",
-        "g": "373af117a783f7e4",
-        "name": "",
-        "filename": "temperature_log.csv",
-        "filenameType": "str",
-        "format": "utf8",
-        "chunk": false,
-        "sendError": false,
-        "encoding": "none",
-        "allProps": false,
-        "x": 1640,
-        "y": 820,
-        "wires": [
-            [
-                "cc3af6e664f36d6b"
-            ]
-        ]
-    },
-    {
-        "id": "1308a1fc98457819",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "373af117a783f7e4",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 1440,
-        "y": 820,
-        "wires": [
-            [
-                "65cece8810c42c21"
-            ]
-        ]
-    },
-    {
-        "id": "cc3af6e664f36d6b",
-        "type": "debug",
-        "z": "189409faf8842877",
-        "g": "373af117a783f7e4",
-        "name": "debug 10",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 2050,
-        "y": 820,
-        "wires": []
-    },
-    {
-        "id": "27045e7a26327303",
-        "type": "link out",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "link out 14",
-        "mode": "link",
-        "links": [
-            "3d88ac222d635b1e"
-        ],
-        "x": 1785,
-        "y": 480,
-        "wires": []
-    },
-    {
-        "id": "79abffa46d47b848",
-        "type": "catch",
-        "z": "189409faf8842877",
-        "name": "",
-        "scope": null,
-        "uncaught": false,
-        "x": 910,
-        "y": 600,
-        "wires": [
-            [
-                "92041d49f2d0a10d"
-            ]
-        ]
-    },
-    {
-        "id": "92041d49f2d0a10d",
-        "type": "debug",
-        "z": "189409faf8842877",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1060,
-        "y": 600,
-        "wires": []
-    },
-    {
-        "id": "1c341801efd5fc1f",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "c15f8d1bde3e4d99",
-        "name": "Store Outside & Season",
-        "rules": [
-            {
-                "t": "set",
-                "p": "outsideTemp",
-                "pt": "flow",
-                "to": "payload.properties.timeseries[0].data.instant.details.air_temperature",
-                "tot": "msg"
-            },
-            {
-                "t": "set",
-                "p": "cloudCover",
-                "pt": "flow",
-                "to": "$number(payload.properties.timeseries[0].data.instant.details.cloud_area_fraction) ? payload.properties.timeseries[0].data.instant.details.cloud_area_fraction : 50",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "windSpeed",
-                "pt": "flow",
-                "to": "$number(payload.properties.timeseries[0].data.instant.details.wind_speed) ? payload.properties.timeseries[0].data.instant.details.wind_speed : 0",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "humidityOut",
-                "pt": "flow",
-                "to": "$number(payload.properties.timeseries[0].data.instant.details.relative_humidity) ? payload.properties.timeseries[0].data.instant.details.relative_humidity : 70",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "outside1h",
-                "pt": "flow",
-                "to": "$number(payload.properties.timeseries[1].data.instant.details.air_temperature) ? payload.properties.timeseries[1].data.instant.details.air_temperature : payload.properties.timeseries[0].data.instant.details.air_temperature",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "outside6h",
-                "pt": "flow",
-                "to": "$number(payload.properties.timeseries[6].data.instant.details.air_temperature) ? payload.properties.timeseries[6].data.instant.details.air_temperature : payload.properties.timeseries[0].data.instant.details.air_temperature",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "rain6h",
-                "pt": "flow",
-                "to": "$number(payload.properties.timeseries[0].data.next_6_hours.details.precipitation_amount) ? payload.properties.timeseries[0].data.next_6_hours.details.precipitation_amount : 0",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "forecast24hAvg",
-                "pt": "flow",
-                "to": "$average(payload.properties.timeseries[[0..23]].data.instant.details.air_temperature)",
-                "tot": "jsonata"
-            },
-            {
-                "t": "set",
-                "p": "isSummer",
-                "pt": "flow",
-                "to": "(\t$month := $number($fromMillis($millis(), '[M]'));\t$avgT := $average(payload.properties.timeseries[[0..23]].data.instant.details.air_temperature);\t($month >= 5 and $month <= 9) and $avgT >= 13)",
-                "tot": "jsonata"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 510,
-        "y": 480,
-        "wires": [
-            [
-                "744c985b060fa1ee"
-            ]
-        ]
-    },
-    {
-        "id": "9121b3fbb51f781e",
-        "type": "link in",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "Control Input",
-        "links": [
-            "744c985b060fa1ee"
-        ],
-        "x": 105,
-        "y": 680,
-        "wires": [
-            [
-                "492258646c12c886"
-            ]
-        ]
-    },
-    {
-        "id": "492258646c12c886",
-        "type": "delay",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "Rate Limit 30s",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "30",
-        "rateUnits": "second",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 340,
-        "y": 680,
-        "wires": [
-            [
-                "2eb3560ab590e2bb"
-            ]
-        ]
-    },
-    {
-        "id": "3d88ac222d635b1e",
-        "type": "link in",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "link in 6",
-        "links": [
-            "27045e7a26327303"
-        ],
-        "x": 285,
-        "y": 640,
-        "wires": [
-            [
-                "dd4a7af8e91d6a9a"
-            ]
-        ]
-    },
-    {
-        "id": "9380619e855a7649",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 150,
-        "y": 640,
-        "wires": [
-            [
-                "2eb3560ab590e2bb"
-            ]
-        ]
-    },
-    {
-        "id": "187fbdccd7e3333d",
-        "type": "function",
-        "z": "189409faf8842877",
-        "g": "c6d89bb6766b3bd0",
-        "name": "Mill Controller",
-        "func": "// MILL CONTROLLER – dynamic setpoint for the downstairs Mill heater.\n//   • idleTemp defaults to 16°C so the Mill element truly turns off when warm or HP is cooling\n//   • Sleep/Night capped at 19°C max (18°C target when outside ≥ 5°C; 19°C downdraft backstop when < 5°C)\nconst ctx = msg.ctx;\nconst hp = msg.hp || {};\nif (!ctx || hp.action === 'paused') {\n    node.status({ fill: 'yellow', shape: 'ring', text: 'Paused (blocked)' });\n    return null;\n}\n\nconst RESEND_MS = 30 * 60 * 1000;\nconst IDLE_ABOVE = 0.3, RESUME_BELOW = 0.2;\nconst idleTemp = ctx.millIdle; // 16°C\nconst isSleep = ctx.timeMode === 'night' || ctx.timeMode === 'pre-bedtime' || ctx.homeMode === 'sleep';\n\n// Cap at 19°C (ctx.bedtime) during sleep/night so Mill never overheats downstairs overnight\nconst baseCap = ctx.isSummer ? ctx.millSummer : ctx.millWinter;\nconst cap = isSleep ? Math.min(baseCap, ctx.bedtime) : baseCap;\n\n// 1. What should downstairs be right now?\nlet zoneTarget, zone;\nif (ctx.homeMode === 'vacation') {\n    zoneTarget = ctx.vacationTgt; zone = 'vacation';\n} else if (ctx.homeMode === 'away') {\n    zoneTarget = Math.min(ctx.awayTgt, ctx.desired) - 1; zone = 'away';\n} else if (isSleep) {\n    // Mild outside (≥ 5°C): minimal window downdraft -> 18°C target (mostly idle at 16°C)\n    // Cold outside (< 5°C): keep 19°C window downdraft backstop only\n    zoneTarget = ctx.outside >= 5 ? (ctx.bedtime - 1) : ctx.bedtime;\n    zone = 'sleep';\n} else if (ctx.preBedCoast) {\n    zoneTarget = Math.min(ctx.desired, ctx.bedtime + 1); zone = 'coast';\n} else {\n    // Trim 0.5°C in mild outside weather (≥ 8°C) to avoid daytime overshoot\n    zoneTarget = ctx.outside >= 8 ? (ctx.desired - 0.5) : ctx.desired;\n    zone = 'day';\n}\nif (ctx.isSummer) zoneTarget -= 1;\n\n// 2. Hysteresis on idle state\nconst dn = ctx.downstairs;\nconst error = zoneTarget - dn;\nlet idle = !!flow.get('millIdle');\nif (dn >= zoneTarget + IDLE_ABOVE) idle = true;\nelse if (dn < zoneTarget - RESUME_BELOW) idle = false;\nconst risingFast = ctx.dnTrend > 0.5 && error < 0.5;\n\n// 3. Setpoint\nlet target, why;\nif (hp.action === 'cool') {\n    target = idleTemp; why = 'HP cooling';\n} else if (idle) {\n    target = idleTemp; why = 'idle, DN ' + dn.toFixed(1) + ' (target ' + zoneTarget + ')';\n} else if (risingFast) {\n    target = idleTemp; why = 'DN rising ' + ctx.dnTrend.toFixed(1) + '°/h';\n} else {\n    let boost = error >= 0.75 ? 2 : (error >= 0.25 ? 1 : 0);\n    if (hp.action === 'heat' && hp.swing === 'fixedBottom' && error < 1) boost = 0;\n    if (isSleep) boost = 0; // Never boost above 19°C at night\n    target = Math.min(Math.round(zoneTarget) + boost, cap);\n    why = 'DN ' + dn.toFixed(1) + '→' + zoneTarget + (boost ? ' +' + boost : '');\n}\ntarget = Math.min(cap, Math.max(idleTemp, Math.round(target)));\n\nflow.set('millIdle', idle);\nflow.set('millTarget', target);\nflow.set('millReason', zone + ': ' + why);\n\n// 4. Debounce + periodic re-send\nconst lastTarget = flow.get('lastMillTarget');\nconst lastSent = flow.get('lastMillSentTs') || 0;\nif (target !== lastTarget || ctx.now - lastSent > RESEND_MS || msg.force) {\n    flow.set('lastMillTarget', target);\n    flow.set('lastMillSentTs', ctx.now);\n    node.status({ fill: target > idleTemp ? 'red' : 'grey', shape: 'dot', text: 'Sent ' + target + '°C · ' + zone + ': ' + why });\n    return { topic: 'mill', payload: { data: { temperature: target } } };\n}\n\nnode.status({ fill: 'grey', shape: 'ring', text: 'Holding ' + target + '°C · ' + zone + ': ' + why });\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 900,
-        "y": 820,
-        "wires": [
-            [
-                "3a8c7d56155ca2ee"
-            ]
-        ]
-    },
-    {
-        "id": "d1364b187eebfdb0",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "millSummerTemp",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1250,
-        "y": 180,
-        "wires": [
-            [
-                "744c985b060fa1ee"
-            ]
-        ]
-    },
-    {
-        "id": "bc01c1ee412d258d",
-        "type": "switch",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "",
-        "property": "isSummer",
-        "propertyType": "flow",
-        "rules": [
-            {
-                "t": "true"
-            },
-            {
-                "t": "false"
-            }
-        ],
-        "checkall": "false",
-        "repair": false,
-        "outputs": 2,
-        "x": 1010,
-        "y": 360,
-        "wires": [
-            [
-                "d1364b187eebfdb0"
-            ],
-            [
-                "6e3a8416aea99792"
-            ]
-        ]
-    },
-    {
-        "id": "6e3a8416aea99792",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "millWinterTemp",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1310,
-        "y": 240,
-        "wires": [
-            [
-                "744c985b060fa1ee"
-            ]
-        ]
-    },
-    {
-        "id": "dd4a7af8e91d6a9a",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "reset",
-                "tot": "str"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 420,
-        "y": 640,
-        "wires": [
-            [
-                "2eb3560ab590e2bb"
-            ]
-        ]
-    },
-    {
-        "id": "0a6742660d82656c",
-        "type": "inject",
-        "z": "189409faf8842877",
-        "g": "15b9c68154d48bdf",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "00 05 * * *",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 930,
-        "y": 460,
-        "wires": [
-            [
-                "b3803e98ef8de25f"
-            ]
-        ]
-    },
-    {
-        "id": "b306055a7b2b1708",
-        "type": "function",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "Core Rules Engine",
-        "func": "// CORE RULES ENGINE (heat pump)\n// Outputs:\n//   1. Sensibo command  – only when the command changed (→ Sensibo queue)\n//   2. State            – every cycle (→ UI + Mill Controller)\n//   3. Re-assert        – every ON command, re-sent once 60s later if still current (disabled at night/sleep)\n\n// 1. CONTEXT & SAFETY\nconst ctx = msg.ctx;\nconst force = msg.payload === 'reset' || msg.payload === 'force';\n\nconst isBlocked = ['visitor', 'guest', 'manual'].includes(ctx.homeMode) || ctx.manualMode || ctx.visitorMode;\nif (isBlocked) {\n    const enteringBlocked = flow.get('sensiboBlocked') !== true;\n    if (enteringBlocked) {\n        flow.set('sensiboGeneration', (flow.get('sensiboGeneration') || 0) + 1);\n    }\n    flow.set('sensiboBlocked', true);\n    flow.set('lastSensiboHash', '');\n    flow.set('controlReason', 'BLOCKED'); \n    flow.set('heatpumpAction', 'paused'); \n    node.status({ fill: 'yellow', shape: 'ring', text: 'BLOCKED (remote in control)' });\n    return [enteringBlocked ? { reset: true } : null, { ctx: ctx, hp: { action: 'paused', reason: 'BLOCKED' }, force: force }, enteringBlocked ? { reset: true } : null];\n}\nif (flow.get('sensiboBlocked')) {\n    flow.set('sensiboBlocked', false);\n    flow.set('lastSensiboHash', '');\n}\n\n// --- PREDICTIVE WEATHER BOOST ---\nlet weatherBoost = 0;\nconst lowestForecast = Math.min(ctx.outside, ctx.out1h, ctx.out6h);\n\nif (!ctx.isNightHours && !ctx.isBedtimeMode) {\n    if (lowestForecast < 10) {\n        weatherBoost = 1.0;\n    } else if (lowestForecast < 15) {\n        weatherBoost = 0.5;\n    }\n}\n\n// --- OUTSIDE-TEMP COOLING PROFILE (for Winter / Shoulder seasons) ---\n// Warmer outside = lower passive heat loss (ΔT), so start cooling earlier and stronger.\nconst effOut = ctx.effOut ?? ((ctx.outside + ctx.out1h) / 2);\nlet dnCoolStart, upCoolStart, coolSetpoint, coolFan, dropThreshold;\n\nif (effOut < 3) {\n    // Cold outside: high passive heat loss, only assist if genuinely warm\n    dnCoolStart = 1.5;\n    upCoolStart = 1.8;\n    coolSetpoint = 18;\n    coolFan = 'low';\n    dropThreshold = -0.4;\n} else if (effOut < 9) {\n    // Mild outside: moderate passive loss, actively cool before bedtime\n    dnCoolStart = 0.8;\n    upCoolStart = 1.0;\n    coolSetpoint = 18;\n    coolFan = 'medium';\n    dropThreshold = -0.6;\n} else {\n    // Warm winter/shoulder weather: weak passive loss, stronger pre-cooling needed\n    dnCoolStart = 0.4;\n    upCoolStart = 0.6;\n    coolSetpoint = 17;\n    coolFan = 'medium';\n    dropThreshold = -0.8;\n}\n\n// 2. CORE LOGIC\nlet action = 'off', setpoint = ctx.desired, fan = 'low', swing = 'fixedBottom', reason = '';\nlet bypassQuietFan = false;\n\nconst dogMax = ctx.dogMaxTemp;\nconst isCooling = ctx.lastAction === 'cool';\n\n// Hysteresis: start below tgt-0.5 (earlier by startEarly), stop at tgt+0.2.\nconst HEAT_START = 0.5, HEAT_STOP = 0.2;\nconst needsHeat = (t, tgt, startEarly) => {\n    return ctx.lastAction === 'heat' ? (t < tgt + HEAT_STOP) : (t < tgt - HEAT_START + (startEarly || 0));\n};\n\nconst upstairsDelta = ctx.upstairs - ctx.desired;\nconst downstairsDelta = ctx.downstairs - ctx.desired;\n\nconst bedTgt = ctx.bedtime;\nconst dnOver = ctx.downstairs - bedTgt;\nconst upOver = ctx.upstairs - bedTgt;\nconst alreadyDropping = ctx.dnTrend <= dropThreshold;\n\nconst winterCoolDn = isCooling ? (dnOver > 0.2) : (dnOver > dnCoolStart && !alreadyDropping);\nconst winterCoolUp = isCooling ? (upOver > 0.4) : (upOver > upCoolStart && !alreadyDropping);\n\n// LOGIC TREE\nif (ctx.manualOR && ctx.manualOR !== 'auto') {\n    action = ctx.manualOR === 'on' ? (ctx.isSummer ? 'cool' : 'heat') : ctx.manualOR;\n    reason = 'Manual OVR: ' + action;\n} else if (ctx.upstairs > 30 || ctx.downstairs > 30) {\n    action = 'cool'; setpoint = 22; fan = 'high'; swing = 'fixedBottom'; reason = 'SAFETY HIGH'; bypassQuietFan = true;\n} else if (ctx.upstairs >= dogMax) {\n    action = 'cool'; setpoint = 20; fan = 'high'; swing = 'fixedTop'; reason = 'DOG SAFETY'; bypassQuietFan = true;\n} else if (ctx.isBedtimeMode || (ctx.earlyBedCool && !ctx.isSummer && (winterCoolDn || winterCoolUp))) {\n    // --- BEDTIME MODE (20:30-22:00, Mode === 'sleep', or 19:30+ early cool on mild evenings) ---\n    const isSleepMode = ctx.homeMode === 'sleep';\n\n    if (!ctx.isSummer) {\n        if (winterCoolDn) {\n            action = 'cool';\n            setpoint = coolSetpoint;\n            fan = (dnOver > 1.2) ? coolFan : 'low';\n            swing = 'fixedBottom';\n            reason = (ctx.earlyBedCool ? 'Early ' : '') + 'Winter Bedtime Cool DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt + ' (out ' + ctx.outside.toFixed(1) + '°)';\n        } else if (winterCoolUp) {\n            action = 'cool';\n            setpoint = coolSetpoint;\n            fan = 'low';\n            swing = 'fixedTop';\n            reason = (ctx.earlyBedCool ? 'Early ' : '') + 'Winter Bedtime Cool UP ' + ctx.upstairs.toFixed(1) + '→' + bedTgt + ' (out ' + ctx.outside.toFixed(1) + '°)';\n        } else if (!ctx.tvActive && !isSleepMode && !ctx.earlyBedCool && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n            action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n        } else {\n            action = 'off'; reason = isSleepMode ? 'Sleep Mode Idle' : 'Pre-Bedtime Coasting';\n        }\n    } else {\n        // Summer pre-bedtime cooling (high fan forbidden when Mode === 'sleep')\n        const preBedCoolDn = isCooling ? dnOver > -0.3 : dnOver > 0.5;\n        const preBedCoolUp = (isCooling ? upOver > 1.5 : upOver > 2.5) && dnOver > -0.3;\n\n        if (preBedCoolDn) {\n            action = 'cool'; swing = 'fixedBottom';\n            setpoint = dnOver > 2 ? 16 : (dnOver > 1 ? 17 : 18);\n            fan = dnOver > 1.5 ? 'high' : (dnOver > 0.5 ? 'medium' : 'low');\n            if ((ctx.tvActive || isSleepMode) && fan === 'high') fan = 'medium';\n            bypassQuietFan = dnOver > 1.5 && !isSleepMode;\n            reason = (dnOver > 1.5 ? 'Pre-Bedtime Rapid Cool' : 'Pre-Bedtime Cool') + ' DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt;\n        } else if (preBedCoolUp) {\n            action = 'cool'; setpoint = 19; fan = 'low'; swing = 'fixedTop';\n            reason = 'Pre-Bedtime Cool UP ' + ctx.upstairs.toFixed(1);\n        } else if (!ctx.tvActive && !isSleepMode && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n            action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n        } else {\n            action = 'off'; reason = isSleepMode ? 'Sleep Mode Idle' : 'Pre-Bedtime Idle';\n        }\n    }\n} else if (ctx.isNightHours) {\n    // --- NIGHT MODE (22:00 onwards) ---\n    // Stays silent/off overnight unless bedroom/downstairs is genuinely too hot (wide hysteresis prevents beeping).\n    const nightHotUp = isCooling ? (upOver > 0.5) : (upOver >= 2.0);\n    const nightHotDn = isCooling ? (dnOver > 0.5) : (dnOver >= 2.5);\n\n    if (nightHotUp || nightHotDn) {\n        action = 'cool';\n        setpoint = bedTgt;\n        fan = 'low';\n        swing = nightHotUp ? 'fixedTop' : 'fixedBottom';\n        reason = 'Night Overheat Cool ' + (nightHotUp ? 'UP ' + ctx.upstairs.toFixed(1) : 'DN ' + ctx.downstairs.toFixed(1)) + '→' + bedTgt;\n    } else {\n        action = 'off';\n        reason = 'Night Mode Idle (Silent)';\n    }\n} else if (ctx.isSummer) {\n    // --- SUMMER MODE ---\n    if (downstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 18; fan = 'high'; swing = 'fixedBottom'; reason = 'Summer Cooling (Downstairs Hot)'; bypassQuietFan = true;\n    } else if (upstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 20; fan = 'medium'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Med)';\n    } else if (upstairsDelta >= (isCooling ? 0.5 : 1.0)) {\n        action = 'cool'; setpoint = 21; fan = 'low'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Low)';\n    } else if (needsHeat(ctx.downstairs, ctx.desired - 0.5)) {\n        action = 'heat'; setpoint = ctx.desired + 1; fan = 'medium'; reason = 'Summer Heating (Cold Forecast)';\n    } else {\n        action = 'off'; reason = 'Temp OK (Summer)';\n    }\n} else {\n    // --- WINTER / WFH MODE ---\n    const dnTarget = ctx.preBedCoast ? Math.min(ctx.desired, ctx.bedtime + 1) : ctx.desired;\n    const solarGain = ctx.cloud < 40 && ctx.hour >= 9 && ctx.hour < 16;\n    const dnStop = dnTarget - ((solarGain || ctx.dnTrend > 0.5) ? 0.3 : 0);\n    \n    // Block aggressive upstairs heating during morning warm-up AND pre-bedtime coasting\n    const isMorning = ctx.timeMode === 'morning' || ctx.hour < 8;\n\n    if (ctx.upstairs <= ctx.desired - 2.5 && !isMorning && !ctx.preBedCoast) {\n        // TIER 3: Upstairs is genuinely cold. Focus heat upstairs gently (Medium fan, not High).\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 3, 24); \n        fan = 'medium';\n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Very Cold)'; \n        bypassQuietFan = true;\n    } else if (needsHeat(ctx.downstairs, dnStop, weatherBoost > 0 ? 0.2 : 0)) {\n        // TIER 2: Downstairs standard heating\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 1 + weatherBoost, ctx.desired + 2.5); \n        fan = 'medium'; \n        swing = 'fixedBottom';\n        reason = 'Winter Heating DN ' + ctx.downstairs.toFixed(1) + '→' + dnTarget + (ctx.preBedCoast ? ' (coast)' : '');\n    } else if (!ctx.preBedCoast && needsHeat(ctx.upstairs, ctx.desired - 0.5)) {\n        // TIER 1: Upstairs gentle top-up\n        action = 'heat'; \n        setpoint = ctx.desired; \n        fan = 'low'; \n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Gentle)';\n    } else if (effOut >= 6 && ((ctx.downstairs - dnTarget) >= (isCooling ? 0.2 : 0.8) || upstairsDelta >= (isCooling ? 0.3 : 1.0))) {\n        // DAYTIME MILD-WEATHER OVERHEAT RELIEF: Prevent heat buildup when outside is too warm to coast down\n        action = 'cool';\n        setpoint = Math.max(dnTarget - 2, 19);\n        fan = 'low';\n        swing = upstairsDelta > (ctx.downstairs - dnTarget) ? 'fixedTop' : 'fixedBottom';\n        reason = 'Winter Mild-Weather Cool (out ' + ctx.outside.toFixed(1) + '°)';\n    } else {\n        // OVERHEAT HANDLING: Cold enough outside to coast down naturally\n        action = 'off'; reason = 'Temp OK (Winter / Coasting)';\n    }\n}\n\n// --- SWING OVERRIDE ---\nconst isSafetyMode = ['SAFETY HIGH', 'DOG SAFETY', 'Winter Heating (Upstairs Very Cold)'].includes(reason);\nif (ctx.swingOR && ctx.swingOR !== 'auto' && !isSafetyMode) {\n    swing = ctx.swingOR;\n}\n\n// --- SLEEP & QUIET FAN OVERRIDES ---\nif (ctx.homeMode === 'sleep' && fan === 'high' && !['SAFETY HIGH', 'DOG SAFETY'].includes(reason)) {\n    fan = 'medium';\n}\nif (ctx.isQuietFan && action !== 'off' && !bypassQuietFan) {\n    fan = 'low';\n    reason += ' (Quiet Fan Active)';\n}\n\n// 3. PERSISTENCE\nif (action !== ctx.lastAction) { \n    flow.set('lastHPAction', action); \n    flow.set('lastHPActionTime', ctx.now); \n}\nsetpoint = Math.round(setpoint);\nflow.set('heatpumpAction', action);\nflow.set('targetTemp', setpoint);\nflow.set('fanlevel', fan);\nflow.set('swing', swing);\nflow.set('controlReason', reason);\n\nconst hp = { action: action, reason: reason, setpoint: setpoint, fan: fan, swing: swing };\nconst stateMsg = { ctx: ctx, hp: hp, force: force };\n\n// 4. AUTO-RESET & DEBOUNCE\nif (msg.payload === 'reset') {\n    flow.set('lastSensiboHash', '');\n}\n\nconst on = action !== 'off';\nconst cmd = {\n    topic: 'sensibo',\n    on: on,\n    mode: on ? action : 'heat',\n    targetTemperature: setpoint,\n    fanlevel: fan,\n    swing: swing,\n    hpAction: action,\n    hpReason: reason\n};\nconst sensiboGeneration = flow.get('sensiboGeneration') || 0;\ncmd.cmdHash = (on ? `ON-${cmd.mode}-${cmd.targetTemperature}-${cmd.fanlevel}-${cmd.swing}` : 'OFF') + `-${sensiboGeneration}`;\nconst lastHash = flow.get('lastSensiboHash') || '';\n\nif (cmd.cmdHash !== lastHash || msg.payload === 'force') {\n    flow.set('lastSensiboHash', cmd.cmdHash);\n    node.status({ fill: action === 'heat' ? 'red' : (action === 'cool' ? 'blue' : 'grey'), shape: 'dot', text: reason });\n    const allowReassert = on && !ctx.isNightHours && ctx.homeMode !== 'sleep';\n    return [cmd, stateMsg, allowReassert ? RED.util.cloneMessage(cmd) : null];\n}\n\nnode.status({ fill: \"grey\", shape: \"ring\", text: \"Holding: \" + reason });\nreturn [null, stateMsg, null];",
-        "outputs": 3,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 590,
-        "y": 760,
-        "wires": [
-            [
-                "sensibo_queue_001"
-            ],
-            [
-                "291aa7bea3cc6663",
-                "187fbdccd7e3333d"
-            ],
-            [
-                "sensibo_reassert_001"
-            ]
-        ]
-    },
-    {
-        "id": "2eb3560ab590e2bb",
-        "type": "function",
-        "z": "189409faf8842877",
-        "g": "d97117a1dc66902a",
-        "name": "Context & State Ingestion",
-        "func": "// 1. STATE & CONTEXT INGESTION\nconst num = (k, d) => { const v = Number(flow.get(k)); return isFinite(v) ? v : d; };\nconst now = Date.now();\nconst d = new Date();\nconst hour = d.getHours();\nconst min = d.getMinutes();\nconst dow = d.getDay(); \nconst isWeekend = (dow === 0 || dow === 6);\nglobal.set(\"isWeekend\", isWeekend);\n\n// --- DYNAMIC SCHEDULE CALCULATION ---\nconst PRE_BED_START = 20.5;   // pre-bedtime window 20:30-22:00\nconst BED_START = 22;\nconst COAST_HOURS = 1;        // stop adding heat 1h before pre-bedtime so bedrooms drift down\n\nlet calculatedTimeMode = 'night'; \nconst timeAsFloat = hour + (min / 60);\nconst morningStart = isWeekend ? 7.5 : 5.5;\n\nif (timeAsFloat >= BED_START || timeAsFloat < morningStart) {\n    calculatedTimeMode = 'night';\n} else if (timeAsFloat >= morningStart && timeAsFloat < 8.5) {\n    calculatedTimeMode = 'morning';\n} else if (timeAsFloat >= 8.5 && timeAsFloat < PRE_BED_START) {\n    calculatedTimeMode = 'day';\n} else if (timeAsFloat >= PRE_BED_START && timeAsFloat < BED_START) {\n    calculatedTimeMode = 'pre-bedtime';\n}\n\nflow.set('timeMode', calculatedTimeMode);\n\nlet ctx = {\n    upstairs: num('upstairsTemp', 20),\n    downstairs: num('downstairsTemp', 20),\n    outside: num('outsideTemp', 10),\n    cloud: num('cloudCover', 50),\n    wind: num('windSpeed', 0),\n    out1h: num('outside1h', num('outsideTemp', 10)),\n    out6h: num('outside6h', num('outsideTemp', 10)),\n    rain6h: num('rain6h', 0),\n    fc24Avg: num('forecast24hAvg', num('outsideTemp', 10)),\n    \n    desired: num('desiredTemp', 22),\n    bedtime: num('bedtimeTemp', 19),\n    awayTgt: num('awayTemp', 21),\n    vacationTgt: num('vacationTemp', 18),\n    millWinter: num('millWinterTemp', 22),\n    millSummer: num('millSummerTemp', 20),\n    millIdle: num('millIdleTemp', 16),   // Fixed: 16°C actually turns the Mill off when idle/cooling\n    dogMaxTemp: num('dogMaxTemp', 24),\n    \n    isSummer: !!flow.get('isSummer'),\n    isQuietFan: !!flow.get('isQuietFan'),\n    timeMode: calculatedTimeMode,\n    preBedCoast: calculatedTimeMode === 'day' && timeAsFloat >= PRE_BED_START - COAST_HOURS,\n    manualOR: flow.get('manualOverride'),\n    swingOR: flow.get('swingOverride'),\n    manualMode: !!global.get('manualmode'),\n    visitorMode: (global.get('VisitorMode') || {}).enabled === true,\n    standby: global.get('isStandBy'),\n    \n    lastAction: flow.get('lastHPAction') || 'off',\n    lastActionTs: flow.get('lastHPActionTime') || 0,\n    \n    now: now,\n    hour: hour\n};\n\nctx.seasonLabel = ctx.isSummer ? 'Summer' : 'Winter';\nflow.set('seasonLabel', ctx.seasonLabel);\n\n// Effective outside temp (blends current + 1h forecast for thermal load decisions)\nctx.effOut = (ctx.outside + ctx.out1h) / 2;\n\n// Downstairs trend (°C per hour) over the last ~30 min.\nconst TREND_WINDOW_MS = 30 * 60 * 1000;\nconst TREND_MIN_SPAN_MS = 15 * 60 * 1000;\nconst samples = (flow.get('dnSamples') || []).filter(s => now - s.ts <= TREND_WINDOW_MS);\nconst lastSample = samples[samples.length - 1];\nif (!lastSample || now - lastSample.ts >= 60 * 1000) samples.push({ ts: now, v: ctx.downstairs });\nflow.set('dnSamples', samples);\nconst oldest = samples[0];\nctx.dnTrend = (oldest && now - oldest.ts >= TREND_MIN_SPAN_MS)\n    ? (ctx.downstairs - oldest.v) / ((now - oldest.ts) / 3600000)\n    : 0;\n\n// TV Logic\nctx.watching = ctx.standby === false;\nif (ctx.watching) flow.set('lastTvOnTime', now);\nconst lastTvOn = flow.get('lastTvOnTime') || 0;\nctx.tvActive = ctx.watching || (now - lastTvOn) < 15 * 60 * 1000;\n\n// Time & WFH Logic\nctx.isNightTime = (hour >= 23 || hour < 5);\nlet rawHomeMode = (global.get('Mode') || 'home').toLowerCase();\n\n// Presence Anti-flap (5 min)\nconst lastStableMode = flow.get('lastStableHomeMode') || rawHomeMode;\nconst lastStableModeTs = flow.get('lastStableHomeModeTime') || 0;\nif (rawHomeMode !== lastStableMode) {\n    if ((now - lastStableModeTs) < 5 * 60 * 1000) {\n        rawHomeMode = lastStableMode; \n    } else {\n        flow.set('lastStableHomeMode', rawHomeMode);\n        flow.set('lastStableHomeModeTime', now);\n    }\n} else if (!lastStableModeTs) {\n    flow.set('lastStableHomeMode', rawHomeMode);\n    flow.set('lastStableHomeModeTime', now);\n}\n\nctx.homeMode = rawHomeMode;\nctx.isWFH = !ctx.isSummer && ctx.homeMode === 'home' && !isWeekend && hour >= 8 && hour < 15;\n\n// Clock-based Night Mode (22:00 onwards)\nctx.isNightHours = (ctx.timeMode === 'night' || ctx.isNightTime);\n\n// Start bedtime pre-cooling 1h earlier (19:30) when outside is mild (≥ 6°C) so passive loss isn't relied on\nctx.earlyBedCool = !ctx.isNightHours && ctx.preBedCoast && ctx.effOut >= 6;\n\n// Bedtime Mode triggers at 20:30 OR when Mode === \"sleep\" (until 22:00 Night Mode takes over)\nctx.isBedtimeMode = !ctx.isNightHours && (ctx.timeMode === 'pre-bedtime' || ctx.homeMode === 'sleep');\n\nmsg.ctx = ctx;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 580,
-        "y": 700,
-        "wires": [
-            [
-                "b306055a7b2b1708"
-            ]
-        ]
-    },
-    {
-        "id": "22b6d06a6ada48b7",
-        "type": "change",
-        "z": "189409faf8842877",
-        "g": "e03c22601cc318e1",
-        "name": "Initialize Defaults",
-        "rules": [
-            {
-                "t": "set",
-                "p": "desiredTemp",
-                "pt": "flow",
-                "to": "22",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "bedtimeTemp",
-                "pt": "flow",
-                "to": "19",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "awayTemp",
-                "pt": "flow",
-                "to": "22",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "vacationTemp",
-                "pt": "flow",
-                "to": "18",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "dogMaxTemp",
-                "pt": "flow",
-                "to": "24",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "millWinterTemp",
-                "pt": "flow",
-                "to": "23",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "millSummerTemp",
-                "pt": "flow",
-                "to": "20",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "millIdleTemp",
-                "pt": "flow",
-                "to": "16",
-                "tot": "num"
-            },
-            {
-                "t": "set",
-                "p": "isSummer",
-                "pt": "flow",
-                "to": "false",
-                "tot": "bool"
-            },
-            {
-                "t": "set",
-                "p": "timeMode",
-                "pt": "flow",
-                "to": "day",
-                "tot": "str"
-            },
-            {
-                "t": "set",
-                "p": "cloudCover",
-                "pt": "flow",
-                "to": "50",
-                "tot": "num"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 410,
-        "y": 80,
-        "wires": [
-            [
-                "744c985b060fa1ee",
-                "6515993b9c68afb1"
-            ]
-        ]
-    },
-    {
         "id": "38519274c0551bb7",
         "type": "switch",
         "z": "6a77c00f79a19693",
@@ -26393,6 +24335,2105 @@
         "wires": [
             [
                 "b590b37dc0fbc282"
+            ]
+        ]
+    },
+    {
+        "id": "30a8f9a7b1b30b37",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "a48bf9b40640e202",
+        "name": "Startup",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "x": 200,
+        "y": 80,
+        "wires": [
+            [
+                "8610eff27bf2e4ad"
+            ]
+        ]
+    },
+    {
+        "id": "967c67ed6936926d",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "name": "Every 2 min",
+        "props": [],
+        "repeat": "120",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "a661b6e56164d516"
+            ]
+        ]
+    },
+    {
+        "id": "a661b6e56164d516",
+        "type": "sensibo in",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "sensiboAPI": "8500b44945f22748",
+        "name": "Get Temps",
+        "pod": "VfTc6vFm",
+        "getconfig": true,
+        "getACState": false,
+        "polltime": "0",
+        "x": 320,
+        "y": 320,
+        "wires": [
+            [
+                "37467325c46967b5"
+            ]
+        ]
+    },
+    {
+        "id": "37467325c46967b5",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "name": "Store Indoor Temps",
+        "rules": [
+            {
+                "t": "set",
+                "p": "upstairsTemp",
+                "pt": "flow",
+                "to": "$number(result.measurements.temperature) ? result.measurements.temperature : 20",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "downstairsTemp",
+                "pt": "flow",
+                "to": "$number(result.motionSensors[0].measurements.temperature) ? result.motionSensors[0].measurements.temperature : 20",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 320,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
+    },
+    {
+        "id": "d546a8eae898f0f7",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "name": "Hourly",
+        "props": [],
+        "repeat": "",
+        "crontab": "0 * * * *",
+        "once": true,
+        "onceDelay": "10",
+        "topic": "",
+        "x": 140,
+        "y": 380,
+        "wires": [
+            [
+                "413e9ddeaff7ff09"
+            ]
+        ]
+    },
+    {
+        "id": "94f459dcb2a3c3e4",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "name": "Every 5 min Refresh",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "30",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 260,
+        "wires": [
+            [
+                "a661b6e56164d516"
+            ]
+        ]
+    },
+    {
+        "id": "413e9ddeaff7ff09",
+        "type": "weather data",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "yrconfig": "5917da18bf053368",
+        "latitude": "58.87981",
+        "longitude": "5.7629",
+        "forecastType": "compact",
+        "name": "Yr Weather",
+        "x": 370,
+        "y": 380,
+        "wires": [
+            [
+                "64dd0fd84e556ab7"
+            ]
+        ]
+    },
+    {
+        "id": "3a1bbe0af398a7aa",
+        "type": "switch",
+        "z": "93f61741f3d55438",
+        "g": "8f07b2613bc72c6d",
+        "name": "After 20:00?",
+        "property": "$number($fromMillis($millis(), '[H]')) >= 20",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 1,
+        "x": 490,
+        "y": 940,
+        "wires": [
+            [
+                "ccb62e4a23a30d15"
+            ]
+        ]
+    },
+    {
+        "id": "9cd3e389ab3f3416",
+        "type": "link out",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "→ Control Logic",
+        "mode": "link",
+        "links": [
+            "069481a4f1a3b436"
+        ],
+        "x": 1055,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "25ecaf1c1cedfdf7",
+        "type": "sensibo send",
+        "z": "93f61741f3d55438",
+        "g": "04dd491738954536",
+        "sensiboAPI": "8500b44945f22748",
+        "name": "Send to Sensibo",
+        "pod": "VfTc6vFm",
+        "podSelector": "",
+        "x": 1160,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8abf9b9560e16f55",
+        "type": "delay",
+        "z": "93f61741f3d55438",
+        "g": "04dd491738954536",
+        "name": "Sensibo queue (1 / 15s)",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "15",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 910,
+        "y": 700,
+        "wires": [
+            [
+                "94de1a47e81b46f5"
+            ]
+        ]
+    },
+    {
+        "id": "c0be23b432a6dc5b",
+        "type": "trigger",
+        "z": "93f61741f3d55438",
+        "g": "04dd491738954536",
+        "name": "Re-assert latest after 60s",
+        "op1": "",
+        "op2": "",
+        "op1type": "nul",
+        "op2type": "payl",
+        "duration": "60",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 910,
+        "y": 740,
+        "wires": [
+            [
+                "8abf9b9560e16f55"
+            ]
+        ]
+    },
+    {
+        "id": "94de1a47e81b46f5",
+        "type": "switch",
+        "z": "93f61741f3d55438",
+        "g": "04dd491738954536",
+        "name": "Still current cmd?",
+        "property": "cmdHash",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "lastSensiboHash",
+                "vt": "flow"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1150,
+        "y": 740,
+        "wires": [
+            [
+                "25ecaf1c1cedfdf7"
+            ]
+        ]
+    },
+    {
+        "id": "e7e67cce545c50a0",
+        "type": "api-call-service",
+        "z": "93f61741f3d55438",
+        "g": "8abb9bb79a483665",
+        "name": "Mill Set Temp",
+        "server": "c8d8b6d992397cb8",
+        "version": 7,
+        "debugenabled": false,
+        "action": "climate.set_temperature",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [
+            "5a4e2f4e0df2023b5ff44b3687215459"
+        ],
+        "entityId": [],
+        "labelId": [],
+        "data": "",
+        "dataType": "json",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "climate",
+        "service": "set_temperature",
+        "x": 1180,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9ed50ee3e7138a72",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Prep UI Data",
+        "rules": [
+            {
+                "t": "set",
+                "p": "upstairs",
+                "pt": "msg",
+                "to": "upstairsTemp",
+                "tot": "flow"
+            },
+            {
+                "t": "set",
+                "p": "downstairs",
+                "pt": "msg",
+                "to": "downstairsTemp",
+                "tot": "flow"
+            },
+            {
+                "t": "set",
+                "p": "outside",
+                "pt": "msg",
+                "to": "outsideTemp",
+                "tot": "flow"
+            },
+            {
+                "t": "set",
+                "p": "target",
+                "pt": "msg",
+                "to": "targetTemp",
+                "tot": "flow"
+            },
+            {
+                "t": "set",
+                "p": "reason",
+                "pt": "msg",
+                "to": "controlReason",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1690,
+        "y": 260,
+        "wires": [
+            [
+                "66cea975688fab3a",
+                "bce7c8a00a334868",
+                "720f369e3cdd565a",
+                "a1835194ef99e4a5",
+                "85b665c06aaaf113",
+                "3a4a2161a5d640a7",
+                "782f52393eb0dd69",
+                "e7dad0ed8f4da24c"
+            ]
+        ]
+    },
+    {
+        "id": "484afb9b50293915",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Status",
+        "label": "",
+        "format": "{{msg.reason}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "className": "",
+        "x": 2070,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "370f5c38eaf1114a",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 14,
+        "width": "2",
+        "height": "1",
+        "name": "Upstairs",
+        "label": "Upstairs",
+        "format": "{{msg.upstairs}}°C",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 2080,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "ea9996302e4e6e2a",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 15,
+        "width": "2",
+        "height": "1",
+        "name": "Downstairs",
+        "label": "Downstairs",
+        "format": "{{msg.downstairs}}°C",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 2090,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "fd7fa40c1eb9e351",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 16,
+        "width": "2",
+        "height": "1",
+        "name": "Outside",
+        "label": "Outside",
+        "format": "{{msg.outside}}°C",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 2080,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "83731f868e8fa486",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 17,
+        "width": "2",
+        "height": "1",
+        "name": "Target",
+        "label": "Target",
+        "format": "{{msg.target}}°C",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 2070,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "3cc550febb728585",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 10,
+        "width": "2",
+        "height": "1",
+        "name": "Action",
+        "label": "Action",
+        "format": "{{flow.heatpumpAction}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 2090,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "deef83fbed84fbc1",
+        "type": "ui-text-input",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "Desired Temp",
+        "label": "Desired °C",
+        "order": 7,
+        "width": "2",
+        "height": "1",
+        "topic": "desiredTemp",
+        "topicType": "str",
+        "mode": "number",
+        "delay": "500",
+        "passthru": false,
+        "sendOnDelay": true,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "x": 840,
+        "y": 160,
+        "wires": [
+            [
+                "ebe33a45bb9db9fd"
+            ]
+        ]
+    },
+    {
+        "id": "ebe33a45bb9db9fd",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Store",
+        "rules": [
+            {
+                "t": "set",
+                "p": "desiredTemp",
+                "pt": "flow",
+                "to": "$number(payload)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 990,
+        "y": 160,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
+    },
+    {
+        "id": "24e656eaecf62a7e",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "HEAT",
+        "label": "HEAT",
+        "order": 4,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#ff5722",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "heat",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "orange",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1190,
+        "y": 280,
+        "wires": [
+            [
+                "c7a70a339720df80"
+            ]
+        ]
+    },
+    {
+        "id": "18019ff63648816b",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "COOL",
+        "label": "COOL",
+        "order": 8,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#2196f3",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "cool",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "blue",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1110,
+        "y": 200,
+        "wires": [
+            [
+                "c7a70a339720df80"
+            ]
+        ]
+    },
+    {
+        "id": "ccdd74c9d8a04b97",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "ON",
+        "label": "ON",
+        "order": 9,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#ff9800",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "on",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1110,
+        "y": 240,
+        "wires": [
+            [
+                "c7a70a339720df80"
+            ]
+        ]
+    },
+    {
+        "id": "80e6c0cfed8ded23",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "OFF",
+        "label": "OFF",
+        "order": 6,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#9e9e9e",
+        "className": "",
+        "icon": "mode_off_on",
+        "iconPosition": "left",
+        "payload": "off",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "red",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1190,
+        "y": 320,
+        "wires": [
+            [
+                "c7a70a339720df80"
+            ]
+        ]
+    },
+    {
+        "id": "ef6f14295db2769f",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "AUTO",
+        "label": "AUTO",
+        "order": 5,
+        "width": "2",
+        "height": "1",
+        "emulateClick": true,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#4caf50",
+        "className": "",
+        "icon": "hdr_auto",
+        "iconPosition": "left",
+        "payload": "auto",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "yellow",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1190,
+        "y": 360,
+        "wires": [
+            [
+                "7a6977df62eb1b7a"
+            ]
+        ]
+    },
+    {
+        "id": "c7a70a339720df80",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Set Manual Mode",
+        "rules": [
+            {
+                "t": "set",
+                "p": "manualOverride",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1530,
+        "y": 300,
+        "wires": [
+            [
+                "4368b08534ec2470",
+                "a661b6e56164d516"
+            ]
+        ]
+    },
+    {
+        "id": "7a6977df62eb1b7a",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Clear Manual",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "manualOverride",
+                "pt": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1510,
+        "y": 340,
+        "wires": [
+            [
+                "9ed50ee3e7138a72",
+                "4368b08534ec2470",
+                "a661b6e56164d516"
+            ]
+        ]
+    },
+    {
+        "id": "fa8dae68111209c2",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "SWING UP",
+        "label": "↑ UP",
+        "order": 13,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "Vanes UP - focus upstairs",
+        "color": "",
+        "bgcolor": "#9c27b0",
+        "className": "",
+        "icon": "arrow_circle_up",
+        "iconPosition": "left",
+        "payload": "fixedTop",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1210,
+        "y": 400,
+        "wires": [
+            [
+                "dab4a17b21588dcf"
+            ]
+        ]
+    },
+    {
+        "id": "3ae7d7a82382b824",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "SWING DOWN",
+        "label": "↓ DOWN",
+        "order": 19,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "Vanes DOWN - focus downstairs",
+        "color": "",
+        "bgcolor": "#673ab7",
+        "className": "",
+        "icon": "arrow_circle_down",
+        "iconPosition": "left",
+        "payload": "fixedBottom",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1240,
+        "y": 440,
+        "wires": [
+            [
+                "dab4a17b21588dcf"
+            ]
+        ]
+    },
+    {
+        "id": "de62c39a21437c44",
+        "type": "ui-button",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "SWING AUTO",
+        "label": "SWING AUTO",
+        "order": 18,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "Auto swing based on temperature",
+        "color": "",
+        "bgcolor": "#607d8b",
+        "className": "",
+        "icon": "swap_calls",
+        "iconPosition": "left",
+        "payload": "auto",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1200,
+        "y": 480,
+        "wires": [
+            [
+                "de3a5934c9b33469"
+            ]
+        ]
+    },
+    {
+        "id": "dab4a17b21588dcf",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Set Swing Override",
+        "rules": [
+            {
+                "t": "set",
+                "p": "swingOverride",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1530,
+        "y": 380,
+        "wires": [
+            [
+                "9ed50ee3e7138a72",
+                "4368b08534ec2470"
+            ]
+        ]
+    },
+    {
+        "id": "de3a5934c9b33469",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Clear Swing Override",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "swingOverride",
+                "pt": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1540,
+        "y": 420,
+        "wires": [
+            [
+                "9ed50ee3e7138a72",
+                "4368b08534ec2470"
+            ]
+        ]
+    },
+    {
+        "id": "b40c850a3a1be72c",
+        "type": "switch",
+        "z": "93f61741f3d55438",
+        "g": "8f07b2613bc72c6d",
+        "name": "isStandBy changed?",
+        "property": "isStandBy",
+        "propertyType": "global",
+        "rules": [
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 1,
+        "x": 300,
+        "y": 940,
+        "wires": [
+            [
+                "3a1bbe0af398a7aa"
+            ]
+        ]
+    },
+    {
+        "id": "758d08ebb984dca3",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "906c761c1971cf91",
+        "name": "Check Status",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 1450,
+        "y": 740,
+        "wires": [
+            [
+                "a5729520f8bbb620"
+            ]
+        ]
+    },
+    {
+        "id": "a5729520f8bbb620",
+        "type": "function",
+        "z": "93f61741f3d55438",
+        "g": "906c761c1971cf91",
+        "name": "Show All State",
+        "func": "msg.payload = {\n    temps: {\n        upstairs: flow.get('upstairsTemp'),\n        downstairs: flow.get('downstairsTemp'),\n        outside: flow.get('outsideTemp'),\n        desired: flow.get('desiredTemp'),\n        target: flow.get('targetTemp')\n    },\n    state: {\n        isSummer: flow.get('isSummer'),\n        timeMode: flow.get('timeMode'),\n        homeMode: global.get('Mode'),\n        isStandBy: global.get('isStandBy'),\n        heatpumpAction: flow.get('heatpumpAction'),\n        reason: flow.get('controlReason'),\n        fanlevel: flow.get('fanlevel'),\n        swing: flow.get('swing'),\n        millTarget: flow.get('millTarget'),\n        millIsIdle: flow.get('millIsIdle'),\n        millReason: flow.get('millReason')\n    }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1610,
+        "y": 740,
+        "wires": [
+            [
+                "e34234267cef4625"
+            ]
+        ]
+    },
+    {
+        "id": "356ed2a0bb8a913c",
+        "type": "link in",
+        "z": "93f61741f3d55438",
+        "g": "8f07b2613bc72c6d",
+        "name": "link in 2",
+        "links": [
+            "5e8d3398.55375c"
+        ],
+        "x": 145,
+        "y": 940,
+        "wires": [
+            [
+                "b40c850a3a1be72c"
+            ]
+        ]
+    },
+    {
+        "id": "720f369e3cdd565a",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Prep UI Data",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "upstairsTemp",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1890,
+        "y": 160,
+        "wires": [
+            [
+                "370f5c38eaf1114a"
+            ]
+        ]
+    },
+    {
+        "id": "a1835194ef99e4a5",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "downstairsTemp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "downstairsTemp",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1900,
+        "y": 200,
+        "wires": [
+            [
+                "ea9996302e4e6e2a"
+            ]
+        ]
+    },
+    {
+        "id": "66cea975688fab3a",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "controlReason",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "controlReason",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1900,
+        "y": 120,
+        "wires": [
+            [
+                "484afb9b50293915"
+            ]
+        ]
+    },
+    {
+        "id": "85b665c06aaaf113",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "outsideTemp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "outsideTemp",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1890,
+        "y": 240,
+        "wires": [
+            [
+                "fd7fa40c1eb9e351"
+            ]
+        ]
+    },
+    {
+        "id": "3a4a2161a5d640a7",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "target",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "targetTemp",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1870,
+        "y": 280,
+        "wires": [
+            [
+                "83731f868e8fa486"
+            ]
+        ]
+    },
+    {
+        "id": "782f52393eb0dd69",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "heatpumpAction",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "heatpumpAction",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1900,
+        "y": 320,
+        "wires": [
+            [
+                "3cc550febb728585"
+            ]
+        ]
+    },
+    {
+        "id": "e34234267cef4625",
+        "type": "debug",
+        "z": "93f61741f3d55438",
+        "g": "906c761c1971cf91",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1810,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "1dab6cec88f6c090",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 11,
+        "width": "2",
+        "height": "1",
+        "name": "FanLevel",
+        "label": "FanLevel",
+        "format": "{{flow.fanlevel}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2100,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "e7dad0ed8f4da24c",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "fanlevel",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "fanlevel",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1880,
+        "y": 360,
+        "wires": [
+            [
+                "1dab6cec88f6c090"
+            ]
+        ]
+    },
+    {
+        "id": "2a718678533f7b5b",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "desiredTemp",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 120,
+        "wires": [
+            [
+                "deef83fbed84fbc1"
+            ]
+        ]
+    },
+    {
+        "id": "204e3b629a63f7ef",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 12,
+        "width": "2",
+        "height": "1",
+        "name": "Swing",
+        "label": "Swing",
+        "format": "{{flow.swing}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2090,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "bce7c8a00a334868",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "fanlevel",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "swing",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1880,
+        "y": 400,
+        "wires": [
+            [
+                "204e3b629a63f7ef"
+            ]
+        ]
+    },
+    {
+        "id": "7565a5e6a586280f",
+        "type": "ui-event",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "ui": "7f0c45a9432dc256",
+        "name": "",
+        "x": 1210,
+        "y": 120,
+        "wires": [
+            [
+                "9ed50ee3e7138a72"
+            ]
+        ]
+    },
+    {
+        "id": "4bb5127eacdc6559",
+        "type": "ui-text-input",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "name": "Mill Setpoint",
+        "label": "Mill max °C (active season)",
+        "order": 20,
+        "width": "2",
+        "height": "1",
+        "topic": "millSetpoint",
+        "topicType": "msg",
+        "mode": "number",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": true,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 850,
+        "y": 200,
+        "wires": [
+            [
+                "f5dc5def6cf9682d"
+            ]
+        ]
+    },
+    {
+        "id": "16ee95712834eff5",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "name": "Mill Targets",
+        "label": "Mill targets",
+        "format": "Winter {{flow.millWinterTemp}}°C · Summer {{flow.millSummerTemp}}°C",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 2090,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "373faf6483b36a70",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 1,
+        "width": "2",
+        "height": "1",
+        "name": "Season",
+        "label": "Season",
+        "format": "{{flow.seasonLabel}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 2100,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "21d33640bc61f324",
+        "type": "file in",
+        "z": "93f61741f3d55438",
+        "g": "906c761c1971cf91",
+        "name": "",
+        "filename": "temperature_log.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 1640,
+        "y": 820,
+        "wires": [
+            [
+                "3e9759edba301d5b"
+            ]
+        ]
+    },
+    {
+        "id": "6a1026bd2f8cbb15",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "906c761c1971cf91",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1440,
+        "y": 820,
+        "wires": [
+            [
+                "21d33640bc61f324"
+            ]
+        ]
+    },
+    {
+        "id": "3e9759edba301d5b",
+        "type": "debug",
+        "z": "93f61741f3d55438",
+        "g": "906c761c1971cf91",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2050,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "4368b08534ec2470",
+        "type": "link out",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "link out 14",
+        "mode": "link",
+        "links": [
+            "e1361ad45c8ac2a1"
+        ],
+        "x": 1785,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "e231b85784dc9f73",
+        "type": "catch",
+        "z": "93f61741f3d55438",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 910,
+        "y": 600,
+        "wires": [
+            [
+                "a864c73b864a3eaf"
+            ]
+        ]
+    },
+    {
+        "id": "a864c73b864a3eaf",
+        "type": "debug",
+        "z": "93f61741f3d55438",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "64dd0fd84e556ab7",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "cbcdc47557438b27",
+        "name": "Store Outside & Season",
+        "rules": [
+            {
+                "t": "set",
+                "p": "outsideTemp",
+                "pt": "flow",
+                "to": "payload.properties.timeseries[0].data.instant.details.air_temperature",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "cloudCover",
+                "pt": "flow",
+                "to": "$number(payload.properties.timeseries[0].data.instant.details.cloud_area_fraction) ? payload.properties.timeseries[0].data.instant.details.cloud_area_fraction : 50",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "windSpeed",
+                "pt": "flow",
+                "to": "$number(payload.properties.timeseries[0].data.instant.details.wind_speed) ? payload.properties.timeseries[0].data.instant.details.wind_speed : 0",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "humidityOut",
+                "pt": "flow",
+                "to": "$number(payload.properties.timeseries[0].data.instant.details.relative_humidity) ? payload.properties.timeseries[0].data.instant.details.relative_humidity : 70",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "outside1h",
+                "pt": "flow",
+                "to": "$number(payload.properties.timeseries[1].data.instant.details.air_temperature) ? payload.properties.timeseries[1].data.instant.details.air_temperature : payload.properties.timeseries[0].data.instant.details.air_temperature",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "outside6h",
+                "pt": "flow",
+                "to": "$number(payload.properties.timeseries[6].data.instant.details.air_temperature) ? payload.properties.timeseries[6].data.instant.details.air_temperature : payload.properties.timeseries[0].data.instant.details.air_temperature",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "rain6h",
+                "pt": "flow",
+                "to": "$number(payload.properties.timeseries[0].data.next_6_hours.details.precipitation_amount) ? payload.properties.timeseries[0].data.next_6_hours.details.precipitation_amount : 0",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "forecast24hAvg",
+                "pt": "flow",
+                "to": "$average(payload.properties.timeseries[[0..23]].data.instant.details.air_temperature)",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "isSummer",
+                "pt": "flow",
+                "to": "(\t$month := $number($fromMillis($millis(), '[M]'));\t$avgT := $average(payload.properties.timeseries[[0..23]].data.instant.details.air_temperature);\t($month >= 5 and $month <= 9) and $avgT >= 13)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 510,
+        "y": 480,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
+    },
+    {
+        "id": "069481a4f1a3b436",
+        "type": "link in",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "Control Input",
+        "links": [
+            "9cd3e389ab3f3416"
+        ],
+        "x": 105,
+        "y": 680,
+        "wires": [
+            [
+                "9a89f09fedee0d36"
+            ]
+        ]
+    },
+    {
+        "id": "9a89f09fedee0d36",
+        "type": "delay",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "Rate Limit 30s",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "30",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 340,
+        "y": 680,
+        "wires": [
+            [
+                "ccb62e4a23a30d15"
+            ]
+        ]
+    },
+    {
+        "id": "e1361ad45c8ac2a1",
+        "type": "link in",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "link in 6",
+        "links": [
+            "4368b08534ec2470"
+        ],
+        "x": 285,
+        "y": 640,
+        "wires": [
+            [
+                "e4cb2e3fe04cc857"
+            ]
+        ]
+    },
+    {
+        "id": "5bd1ef3b27ce59cd",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 640,
+        "wires": [
+            [
+                "ccb62e4a23a30d15"
+            ]
+        ]
+    },
+    {
+        "id": "778c5b0bcdb03f91",
+        "type": "function",
+        "z": "93f61741f3d55438",
+        "g": "8abb9bb79a483665",
+        "name": "Mill Controller",
+        "func": "const ctx = msg.ctx;\nconst hp = msg.hp || {};\n\nif (!ctx || hp.action === 'paused') {\n    node.status({ fill: 'yellow', shape: 'ring', text: 'Paused (blocked)' });\n    return null;\n}\n\nconst RESEND_MS = 30 * 60 * 1000;\nconst IDLE_ABOVE = 0.3;\nconst RESUME_BELOW = 0.2;\nconst idleTemp = ctx.millIdle;\nconst isSleep = ctx.timeMode === 'night' || ctx.timeMode === 'pre-bedtime' || ctx.homeMode === 'sleep';\nconst baseCap = ctx.isSummer ? ctx.millSummer : ctx.millWinter;\nconst cap = isSleep ? Math.min(baseCap, ctx.bedtime) : baseCap;\n\nlet zoneTarget;\nlet zone;\nif (ctx.homeMode === 'vacation') {\n    zoneTarget = ctx.vacationTgt;\n    zone = 'vacation';\n} else if (ctx.homeMode === 'away') {\n    zoneTarget = Math.min(ctx.awayTgt, ctx.desired) - 1;\n    zone = 'away';\n} else if (isSleep) {\n    zoneTarget = ctx.outside >= 5 ? ctx.bedtime - 1 : ctx.bedtime;\n    zone = 'sleep';\n} else {\n    zoneTarget = ctx.desired;\n    zone = 'day';\n}\nif (ctx.isSummer) zoneTarget -= 1;\n\nconst dn = ctx.downstairs;\nconst error = zoneTarget - dn;\nlet idle = flow.get('millIsIdle') === true;\n\nif (dn >= zoneTarget + IDLE_ABOVE) idle = true;\nelse if (dn <= zoneTarget - RESUME_BELOW) idle = false;\n\nif (hp.action === 'heat' && dn < zoneTarget) idle = false;\n\nlet target;\nlet why;\nif (hp.action === 'cool' || idle) {\n    target = idleTemp;\n    why = hp.action === 'cool' ? 'HP cooling' : 'idle, DN ' + dn.toFixed(1);\n} else {\n    let boost = error >= 0.75 ? 2 : error >= 0.25 ? 1 : 0;\n    if (hp.action === 'heat' && hp.swing === 'fixedBottom' && error < 1) boost = 0;\n    if (isSleep) boost = 0;\n    target = Math.min(Math.round(zoneTarget) + boost, cap);\n    why = 'DN ' + dn.toFixed(1) + '→' + zoneTarget + (boost ? ' +' + boost : '');\n}\n\ntarget = Math.min(cap, Math.max(idleTemp, Math.round(target)));\nflow.set('millIsIdle', idle);\nflow.set('millTarget', target);\nflow.set('millReason', zone + ': ' + why);\n\nconst lastTarget = flow.get('lastMillTarget');\nconst lastSent = flow.get('lastMillSentTs') || 0;\nif (target !== lastTarget || ctx.now - lastSent > RESEND_MS || msg.force) {\n    flow.set('lastMillTarget', target);\n    flow.set('lastMillSentTs', ctx.now);\n    node.status({ fill: target > idleTemp ? 'red' : 'grey', shape: 'dot', text: 'Sent ' + target + '°C · ' + zone + ': ' + why });\n    return { topic: 'mill', payload: { data: { temperature: target } } };\n}\n\nnode.status({ fill: 'grey', shape: 'ring', text: 'Holding ' + target + '°C · ' + zone + ': ' + why });\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 820,
+        "wires": [
+            [
+                "e7e67cce545c50a0"
+            ]
+        ]
+    },
+    {
+        "id": "b3dedb69b46ffcec",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "millSummerTemp",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1250,
+        "y": 180,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
+    },
+    {
+        "id": "f5dc5def6cf9682d",
+        "type": "switch",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "",
+        "property": "isSummer",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "false"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 1010,
+        "y": 360,
+        "wires": [
+            [
+                "b3dedb69b46ffcec"
+            ],
+            [
+                "77f20bf2e3bd7a6c"
+            ]
+        ]
+    },
+    {
+        "id": "77f20bf2e3bd7a6c",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "millWinterTemp",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1310,
+        "y": 240,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
+    },
+    {
+        "id": "e4cb2e3fe04cc857",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "reset",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 420,
+        "y": 640,
+        "wires": [
+            [
+                "ccb62e4a23a30d15"
+            ]
+        ]
+    },
+    {
+        "id": "22bf5f6f7c83a7f7",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 05 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 930,
+        "y": 460,
+        "wires": [
+            [
+                "ef6f14295db2769f"
+            ]
+        ]
+    },
+    {
+        "id": "dcbeaa616869b3e4",
+        "type": "function",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "Core Rules Engine",
+        "func": "// CORE RULES ENGINE (heat pump)\n// Outputs:\n//   1. Sensibo command  – only when the command changed (→ Sensibo queue)\n//   2. State            – every cycle (→ UI + Mill Controller)\n//   3. Re-assert        – every ON command, re-sent once 60s later if still current (disabled at night/sleep)\n\n// 1. CONTEXT & SAFETY\nconst ctx = msg.ctx;\nconst force = msg.payload === 'reset' || msg.payload === 'force';\n\nconst isBlocked = ['visitor', 'guest', 'manual'].includes(ctx.homeMode) || ctx.manualMode || ctx.visitorMode;\nif (isBlocked) {\n    const enteringBlocked = flow.get('sensiboBlocked') !== true;\n    if (enteringBlocked) {\n        flow.set('sensiboGeneration', (flow.get('sensiboGeneration') || 0) + 1);\n    }\n    flow.set('sensiboBlocked', true);\n    flow.set('lastSensiboHash', '');\n    flow.set('controlReason', 'BLOCKED'); \n    flow.set('heatpumpAction', 'paused'); \n    node.status({ fill: 'yellow', shape: 'ring', text: 'BLOCKED (remote in control)' });\n    return [enteringBlocked ? { reset: true } : null, { ctx: ctx, hp: { action: 'paused', reason: 'BLOCKED' }, force: force }, enteringBlocked ? { reset: true } : null];\n}\nif (flow.get('sensiboBlocked')) {\n    flow.set('sensiboBlocked', false);\n    flow.set('lastSensiboHash', '');\n}\n\n// --- PREDICTIVE WEATHER BOOST ---\nlet weatherBoost = 0;\nconst lowestForecast = Math.min(ctx.outside, ctx.out1h, ctx.out6h);\n\nif (!ctx.isNightHours && !ctx.isBedtimeMode) {\n    if (lowestForecast < 10) {\n        weatherBoost = 1.0;\n    } else if (lowestForecast < 15) {\n        weatherBoost = 0.5;\n    }\n}\n\n// --- OUTSIDE-TEMP COOLING PROFILE (for Winter / Shoulder seasons) ---\n// Warmer outside = lower passive heat loss (ΔT), so start cooling earlier and stronger.\nconst effOut = ctx.effOut ?? ((ctx.outside + ctx.out1h) / 2);\nlet dnCoolStart, upCoolStart, coolSetpoint, coolFan, dropThreshold;\n\nif (effOut < 3) {\n    // Cold outside: high passive heat loss, only assist if genuinely warm\n    dnCoolStart = 1.5;\n    upCoolStart = 1.8;\n    coolSetpoint = 18;\n    coolFan = 'low';\n    dropThreshold = -0.4;\n} else if (effOut < 9) {\n    // Mild outside: moderate passive loss, actively cool before bedtime\n    dnCoolStart = 0.8;\n    upCoolStart = 1.0;\n    coolSetpoint = 18;\n    coolFan = 'medium';\n    dropThreshold = -0.6;\n} else {\n    // Warm winter/shoulder weather: weak passive loss, stronger pre-cooling needed\n    dnCoolStart = 0.4;\n    upCoolStart = 0.6;\n    coolSetpoint = 17;\n    coolFan = 'medium';\n    dropThreshold = -0.8;\n}\n\n// 2. CORE LOGIC\nlet action = 'off', setpoint = ctx.desired, fan = 'low', swing = 'fixedBottom', reason = '';\nlet bypassQuietFan = false;\n\nconst dogMax = ctx.dogMaxTemp;\nconst isCooling = ctx.lastAction === 'cool';\n\n// Hysteresis: start below tgt-0.5 (earlier by startEarly), stop at tgt+0.2.\nconst HEAT_START = 0.5, HEAT_STOP = 0.2;\nconst needsHeat = (t, tgt, startEarly) => {\n    return ctx.lastAction === 'heat' ? (t < tgt + HEAT_STOP) : (t < tgt - HEAT_START + (startEarly || 0));\n};\n\nconst upstairsDelta = ctx.upstairs - ctx.desired;\nconst downstairsDelta = ctx.downstairs - ctx.desired;\n\nconst bedTgt = ctx.bedtime;\nconst dnOver = ctx.downstairs - bedTgt;\nconst upOver = ctx.upstairs - bedTgt;\nconst alreadyDropping = ctx.dnTrend <= dropThreshold;\n\nconst winterCoolDn = isCooling ? (dnOver > 0.2) : (dnOver > dnCoolStart && !alreadyDropping);\nconst winterCoolUp = isCooling ? (upOver > 0.4) : (upOver > upCoolStart && !alreadyDropping);\n\n// LOGIC TREE\nif (ctx.manualOR && ctx.manualOR !== 'auto') {\n    action = ctx.manualOR === 'on' ? (ctx.isSummer ? 'cool' : 'heat') : ctx.manualOR;\n    reason = 'Manual OVR: ' + action;\n} else if (ctx.upstairs > 30 || ctx.downstairs > 30) {\n    action = 'cool'; setpoint = 22; fan = 'high'; swing = 'fixedBottom'; reason = 'SAFETY HIGH'; bypassQuietFan = true;\n} else if (ctx.upstairs >= dogMax) {\n    action = 'cool'; setpoint = 20; fan = 'high'; swing = 'fixedTop'; reason = 'DOG SAFETY'; bypassQuietFan = true;\n} else if (ctx.isBedtimeMode || (ctx.earlyBedCool && !ctx.isSummer && (winterCoolDn || winterCoolUp))) {\n    // --- BEDTIME MODE (20:30-22:00, Mode === 'sleep', or 19:30+ early cool on mild evenings) ---\n    const isSleepMode = ctx.homeMode === 'sleep';\n\n    if (!ctx.isSummer) {\n        if (winterCoolDn) {\n            action = 'cool';\n            setpoint = coolSetpoint;\n            fan = (dnOver > 1.2) ? coolFan : 'low';\n            swing = 'fixedBottom';\n            reason = (ctx.earlyBedCool ? 'Early ' : '') + 'Winter Bedtime Cool DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt + ' (out ' + ctx.outside.toFixed(1) + '°)';\n        } else if (winterCoolUp) {\n            action = 'cool';\n            setpoint = coolSetpoint;\n            fan = 'low';\n            swing = 'fixedTop';\n            reason = (ctx.earlyBedCool ? 'Early ' : '') + 'Winter Bedtime Cool UP ' + ctx.upstairs.toFixed(1) + '→' + bedTgt + ' (out ' + ctx.outside.toFixed(1) + '°)';\n        } else if (!ctx.tvActive && !isSleepMode && !ctx.earlyBedCool && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n            action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n        } else {\n            action = 'off'; reason = isSleepMode ? 'Sleep Mode Idle' : 'Pre-Bedtime Coasting';\n        }\n    } else {\n        // Summer pre-bedtime cooling (high fan forbidden when Mode === 'sleep')\n        const preBedCoolDn = isCooling ? dnOver > -0.3 : dnOver > 0.5;\n        const preBedCoolUp = (isCooling ? upOver > 1.5 : upOver > 2.5) && dnOver > -0.3;\n\n        if (preBedCoolDn) {\n            action = 'cool'; swing = 'fixedBottom';\n            setpoint = dnOver > 2 ? 16 : (dnOver > 1 ? 17 : 18);\n            fan = dnOver > 1.5 ? 'high' : (dnOver > 0.5 ? 'medium' : 'low');\n            if ((ctx.tvActive || isSleepMode) && fan === 'high') fan = 'medium';\n            bypassQuietFan = dnOver > 1.5 && !isSleepMode;\n            reason = (dnOver > 1.5 ? 'Pre-Bedtime Rapid Cool' : 'Pre-Bedtime Cool') + ' DN ' + ctx.downstairs.toFixed(1) + '→' + bedTgt;\n        } else if (preBedCoolUp) {\n            action = 'cool'; setpoint = 19; fan = 'low'; swing = 'fixedTop';\n            reason = 'Pre-Bedtime Cool UP ' + ctx.upstairs.toFixed(1);\n        } else if (!ctx.tvActive && !isSleepMode && needsHeat(ctx.downstairs, bedTgt - 0.5)) {\n            action = 'heat'; setpoint = bedTgt + 1; fan = 'low'; reason = 'Pre-Bedtime Heating';\n        } else {\n            action = 'off'; reason = isSleepMode ? 'Sleep Mode Idle' : 'Pre-Bedtime Idle';\n        }\n    }\n} else if (ctx.isNightHours) {\n    // --- NIGHT MODE (22:00 onwards) ---\n    // Stays silent/off overnight unless bedroom/downstairs is genuinely too hot (wide hysteresis prevents beeping).\n    const nightHotUp = isCooling ? (upOver > 0.5) : (upOver >= 2.0);\n    const nightHotDn = isCooling ? (dnOver > 0.5) : (dnOver >= 2.5);\n\n    if (nightHotUp || nightHotDn) {\n        action = 'cool';\n        setpoint = bedTgt;\n        fan = 'low';\n        swing = nightHotUp ? 'fixedTop' : 'fixedBottom';\n        reason = 'Night Overheat Cool ' + (nightHotUp ? 'UP ' + ctx.upstairs.toFixed(1) : 'DN ' + ctx.downstairs.toFixed(1)) + '→' + bedTgt;\n    } else {\n        action = 'off';\n        reason = 'Night Mode Idle (Silent)';\n    }\n} else if (ctx.isSummer) {\n    // --- SUMMER MODE ---\n    if (downstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 18; fan = 'high'; swing = 'fixedBottom'; reason = 'Summer Cooling (Downstairs Hot)'; bypassQuietFan = true;\n    } else if (upstairsDelta >= 1.5) {\n        action = 'cool'; setpoint = 20; fan = 'medium'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Med)';\n    } else if (upstairsDelta >= (isCooling ? 0.5 : 1.0)) {\n        action = 'cool'; setpoint = 21; fan = 'low'; swing = 'fixedTop'; reason = 'Summer Cooling (Upstairs Low)';\n    } else if (needsHeat(ctx.downstairs, ctx.desired - 0.5)) {\n        action = 'heat'; setpoint = ctx.desired + 1; fan = 'medium'; reason = 'Summer Heating (Cold Forecast)';\n    } else {\n        action = 'off'; reason = 'Temp OK (Summer)';\n    }\n} else {\n    // --- WINTER / WFH MODE ---\n    const dnTarget = ctx.preBedCoast ? Math.min(ctx.desired, ctx.bedtime + 1) : ctx.desired;\n    const solarGain = ctx.cloud < 40 && ctx.hour >= 9 && ctx.hour < 16;\n    const dnStop = dnTarget - ((solarGain || ctx.dnTrend > 0.5) ? 0.3 : 0);\n    \n    // Block aggressive upstairs heating during morning warm-up AND pre-bedtime coasting\n    const isMorning = ctx.timeMode === 'morning' || ctx.hour < 8;\n\n    if (ctx.upstairs <= ctx.desired - 2.5 && !isMorning && !ctx.preBedCoast) {\n        // TIER 3: Upstairs is genuinely cold. Focus heat upstairs gently (Medium fan, not High).\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 3, 24); \n        fan = 'medium';\n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Very Cold)'; \n        bypassQuietFan = true;\n    } else if (needsHeat(ctx.downstairs, dnStop, weatherBoost > 0 ? 0.2 : 0)) {\n        // TIER 2: Downstairs standard heating\n        action = 'heat'; \n        setpoint = Math.min(ctx.desired + 1 + weatherBoost, ctx.desired + 2.5); \n        fan = 'medium'; \n        swing = 'fixedBottom';\n        reason = 'Winter Heating DN ' + ctx.downstairs.toFixed(1) + '→' + dnTarget + (ctx.preBedCoast ? ' (coast)' : '');\n    } else if (!ctx.preBedCoast && needsHeat(ctx.upstairs, ctx.desired - 0.5)) {\n        // TIER 1: Upstairs gentle top-up\n        action = 'heat'; \n        setpoint = ctx.desired; \n        fan = 'low'; \n        swing = 'fixedTop'; \n        reason = 'Winter Heating (Upstairs Gentle)';\n    } else if (effOut >= 6 && ((ctx.downstairs - dnTarget) >= (isCooling ? 0.2 : 0.8) || upstairsDelta >= (isCooling ? 0.3 : 1.0))) {\n        // DAYTIME MILD-WEATHER OVERHEAT RELIEF: Prevent heat buildup when outside is too warm to coast down\n        action = 'cool';\n        setpoint = Math.max(dnTarget - 2, 19);\n        fan = 'low';\n        swing = upstairsDelta > (ctx.downstairs - dnTarget) ? 'fixedTop' : 'fixedBottom';\n        reason = 'Winter Mild-Weather Cool (out ' + ctx.outside.toFixed(1) + '°)';\n    } else {\n        // OVERHEAT HANDLING: Cold enough outside to coast down naturally\n        action = 'off'; reason = 'Temp OK (Winter / Coasting)';\n    }\n}\n\n// --- SWING OVERRIDE ---\nconst isSafetyMode = ['SAFETY HIGH', 'DOG SAFETY', 'Winter Heating (Upstairs Very Cold)'].includes(reason);\nif (ctx.swingOR && ctx.swingOR !== 'auto' && !isSafetyMode) {\n    swing = ctx.swingOR;\n}\n\n// --- SLEEP & QUIET FAN OVERRIDES ---\nif (ctx.homeMode === 'sleep' && fan === 'high' && !['SAFETY HIGH', 'DOG SAFETY'].includes(reason)) {\n    fan = 'medium';\n}\nif (ctx.isQuietFan && action !== 'off' && !bypassQuietFan) {\n    fan = 'low';\n    reason += ' (Quiet Fan Active)';\n}\n\n// 3. PERSISTENCE\nif (action !== ctx.lastAction) { \n    flow.set('lastHPAction', action); \n    flow.set('lastHPActionTime', ctx.now); \n}\nsetpoint = Math.round(setpoint);\nflow.set('heatpumpAction', action);\nflow.set('targetTemp', setpoint);\nflow.set('fanlevel', fan);\nflow.set('swing', swing);\nflow.set('controlReason', reason);\n\nconst hp = { action: action, reason: reason, setpoint: setpoint, fan: fan, swing: swing };\nconst stateMsg = { ctx: ctx, hp: hp, force: force };\n\n// 4. AUTO-RESET & DEBOUNCE\nif (msg.payload === 'reset') {\n    flow.set('lastSensiboHash', '');\n}\n\nconst on = action !== 'off';\nconst cmd = {\n    topic: 'sensibo',\n    on: on,\n    mode: on ? action : 'heat',\n    targetTemperature: setpoint,\n    fanlevel: fan,\n    swing: swing,\n    hpAction: action,\n    hpReason: reason\n};\nconst sensiboGeneration = flow.get('sensiboGeneration') || 0;\ncmd.cmdHash = (on ? `ON-${cmd.mode}-${cmd.targetTemperature}-${cmd.fanlevel}-${cmd.swing}` : 'OFF') + `-${sensiboGeneration}`;\nconst lastHash = flow.get('lastSensiboHash') || '';\n\nif (cmd.cmdHash !== lastHash || msg.payload === 'force') {\n    flow.set('lastSensiboHash', cmd.cmdHash);\n    node.status({ fill: action === 'heat' ? 'red' : (action === 'cool' ? 'blue' : 'grey'), shape: 'dot', text: reason });\n    const allowReassert = on && !ctx.isNightHours && ctx.homeMode !== 'sleep';\n    return [cmd, stateMsg, allowReassert ? RED.util.cloneMessage(cmd) : null];\n}\n\nnode.status({ fill: \"grey\", shape: \"ring\", text: \"Holding: \" + reason });\nreturn [null, stateMsg, null];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 760,
+        "wires": [
+            [
+                "8abf9b9560e16f55"
+            ],
+            [
+                "9ed50ee3e7138a72",
+                "778c5b0bcdb03f91"
+            ],
+            [
+                "c0be23b432a6dc5b"
+            ]
+        ]
+    },
+    {
+        "id": "ccb62e4a23a30d15",
+        "type": "function",
+        "z": "93f61741f3d55438",
+        "g": "eccde19601e7e192",
+        "name": "Context & State Ingestion",
+        "func": "// 1. STATE & CONTEXT INGESTION\nconst num = (k, d) => { const v = Number(flow.get(k)); return isFinite(v) ? v : d; };\nconst now = Date.now();\nconst d = new Date();\nconst hour = d.getHours();\nconst min = d.getMinutes();\nconst dow = d.getDay(); \nconst isWeekend = (dow === 0 || dow === 6);\nglobal.set(\"isWeekend\", isWeekend);\n\n// --- DYNAMIC SCHEDULE CALCULATION ---\nconst PRE_BED_START = 20.5;   // pre-bedtime window 20:30-22:00\nconst BED_START = 22;\nconst COAST_HOURS = 1;        // stop adding heat 1h before pre-bedtime so bedrooms drift down\n\nlet calculatedTimeMode = 'night'; \nconst timeAsFloat = hour + (min / 60);\nconst morningStart = isWeekend ? 7.5 : 5.5;\n\nif (timeAsFloat >= BED_START || timeAsFloat < morningStart) {\n    calculatedTimeMode = 'night';\n} else if (timeAsFloat >= morningStart && timeAsFloat < 8.5) {\n    calculatedTimeMode = 'morning';\n} else if (timeAsFloat >= 8.5 && timeAsFloat < PRE_BED_START) {\n    calculatedTimeMode = 'day';\n} else if (timeAsFloat >= PRE_BED_START && timeAsFloat < BED_START) {\n    calculatedTimeMode = 'pre-bedtime';\n}\n\nflow.set('timeMode', calculatedTimeMode);\n\nlet ctx = {\n    upstairs: num('upstairsTemp', 20),\n    downstairs: num('downstairsTemp', 20),\n    outside: num('outsideTemp', 10),\n    cloud: num('cloudCover', 50),\n    wind: num('windSpeed', 0),\n    out1h: num('outside1h', num('outsideTemp', 10)),\n    out6h: num('outside6h', num('outsideTemp', 10)),\n    rain6h: num('rain6h', 0),\n    fc24Avg: num('forecast24hAvg', num('outsideTemp', 10)),\n    \n    desired: num('desiredTemp', 22),\n    bedtime: num('bedtimeTemp', 19),\n    awayTgt: num('awayTemp', 21),\n    vacationTgt: num('vacationTemp', 18),\n    millWinter: num('millWinterTemp', 22),\n    millSummer: num('millSummerTemp', 20),\n    millIdle: num('millIdleTemp', 16),   // Fixed: 16°C actually turns the Mill off when idle/cooling\n    dogMaxTemp: num('dogMaxTemp', 24),\n    \n    isSummer: !!flow.get('isSummer'),\n    isQuietFan: !!flow.get('isQuietFan'),\n    timeMode: calculatedTimeMode,\n    preBedCoast: calculatedTimeMode === 'day' && timeAsFloat >= PRE_BED_START - COAST_HOURS,\n    manualOR: flow.get('manualOverride'),\n    swingOR: flow.get('swingOverride'),\n    manualMode: !!global.get('manualmode'),\n    visitorMode: (global.get('VisitorMode') || {}).enabled === true,\n    standby: global.get('isStandBy'),\n    \n    lastAction: flow.get('lastHPAction') || 'off',\n    lastActionTs: flow.get('lastHPActionTime') || 0,\n    \n    now: now,\n    hour: hour\n};\n\nctx.seasonLabel = ctx.isSummer ? 'Summer' : 'Winter';\nflow.set('seasonLabel', ctx.seasonLabel);\n\n// Effective outside temp (blends current + 1h forecast for thermal load decisions)\nctx.effOut = (ctx.outside + ctx.out1h) / 2;\n\n// Downstairs trend (°C per hour) over the last ~30 min.\nconst TREND_WINDOW_MS = 30 * 60 * 1000;\nconst TREND_MIN_SPAN_MS = 15 * 60 * 1000;\nconst samples = (flow.get('dnSamples') || []).filter(s => now - s.ts <= TREND_WINDOW_MS);\nconst lastSample = samples[samples.length - 1];\nif (!lastSample || now - lastSample.ts >= 60 * 1000) samples.push({ ts: now, v: ctx.downstairs });\nflow.set('dnSamples', samples);\nconst oldest = samples[0];\nctx.dnTrend = (oldest && now - oldest.ts >= TREND_MIN_SPAN_MS)\n    ? (ctx.downstairs - oldest.v) / ((now - oldest.ts) / 3600000)\n    : 0;\n\n// TV Logic\nctx.watching = ctx.standby === false;\nif (ctx.watching) flow.set('lastTvOnTime', now);\nconst lastTvOn = flow.get('lastTvOnTime') || 0;\nctx.tvActive = ctx.watching || (now - lastTvOn) < 15 * 60 * 1000;\n\n// Time & WFH Logic\nctx.isNightTime = (hour >= 23 || hour < 5);\nlet rawHomeMode = (global.get('Mode') || 'home').toLowerCase();\n\n// Presence Anti-flap (5 min)\nconst lastStableMode = flow.get('lastStableHomeMode') || rawHomeMode;\nconst lastStableModeTs = flow.get('lastStableHomeModeTime') || 0;\nif (rawHomeMode !== lastStableMode) {\n    if ((now - lastStableModeTs) < 5 * 60 * 1000) {\n        rawHomeMode = lastStableMode; \n    } else {\n        flow.set('lastStableHomeMode', rawHomeMode);\n        flow.set('lastStableHomeModeTime', now);\n    }\n} else if (!lastStableModeTs) {\n    flow.set('lastStableHomeMode', rawHomeMode);\n    flow.set('lastStableHomeModeTime', now);\n}\n\nctx.homeMode = rawHomeMode;\nctx.isWFH = !ctx.isSummer && ctx.homeMode === 'home' && !isWeekend && hour >= 8 && hour < 15;\n\n// Clock-based Night Mode (22:00 onwards)\nctx.isNightHours = (ctx.timeMode === 'night' || ctx.isNightTime);\n\n// Start bedtime pre-cooling 1h earlier (19:30) when outside is mild (≥ 6°C) so passive loss isn't relied on\nctx.earlyBedCool = !ctx.isNightHours && ctx.preBedCoast && ctx.effOut >= 6;\n\n// Bedtime Mode triggers at 20:30 OR when Mode === \"sleep\" (until 22:00 Night Mode takes over)\nctx.isBedtimeMode = !ctx.isNightHours && (ctx.timeMode === 'pre-bedtime' || ctx.homeMode === 'sleep');\n\nmsg.ctx = ctx;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 700,
+        "wires": [
+            [
+                "dcbeaa616869b3e4"
+            ]
+        ]
+    },
+    {
+        "id": "8610eff27bf2e4ad",
+        "type": "change",
+        "z": "93f61741f3d55438",
+        "g": "a48bf9b40640e202",
+        "name": "Initialize Defaults",
+        "rules": [
+            {
+                "t": "set",
+                "p": "desiredTemp",
+                "pt": "flow",
+                "to": "22",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "bedtimeTemp",
+                "pt": "flow",
+                "to": "19",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "awayTemp",
+                "pt": "flow",
+                "to": "22",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "vacationTemp",
+                "pt": "flow",
+                "to": "18",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "dogMaxTemp",
+                "pt": "flow",
+                "to": "24",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "millWinterTemp",
+                "pt": "flow",
+                "to": "23",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "millSummerTemp",
+                "pt": "flow",
+                "to": "20",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "millIdleTemp",
+                "pt": "flow",
+                "to": "16",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "isSummer",
+                "pt": "flow",
+                "to": "false",
+                "tot": "bool"
+            },
+            {
+                "t": "set",
+                "p": "timeMode",
+                "pt": "flow",
+                "to": "day",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "cloudCover",
+                "pt": "flow",
+                "to": "50",
+                "tot": "num"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 410,
+        "y": 80,
+        "wires": [
+            [
+                "9cd3e389ab3f3416",
+                "2a718678533f7b5b"
             ]
         ]
     }
