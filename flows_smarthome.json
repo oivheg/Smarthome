@@ -8888,6 +8888,7 @@
         "id": "a28a27b1f1e7de6f",
         "type": "inject",
         "z": "1b14ec1b.20ab54",
+        "d": true,
         "name": "Reset Block",
         "props": [
             {
@@ -9943,7 +9944,7 @@
             {
                 "type": "state",
                 "format": "single",
-                "output": "onchange",
+                "output": "always",
                 "onstart": true,
                 "payload": [
                     "presence"
@@ -22165,7 +22166,7 @@
         "z": "6a77c00f79a19693",
         "name": "FP2 Stue Presence",
         "server": "c8d8b6d992397cb8",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -22176,10 +22177,10 @@
             "regex": []
         },
         "outputInitially": true,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": true,
         "for": "0",
         "forType": "num",
@@ -22400,7 +22401,7 @@
         "z": "6a77c00f79a19693",
         "name": "",
         "server": "c8d8b6d992397cb8",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -22411,10 +22412,10 @@
             "regex": []
         },
         "outputInitially": true,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": true,
         "for": "0",
         "forType": "num",
@@ -22550,7 +22551,7 @@
         "z": "6a77c00f79a19693",
         "name": "All locks",
         "server": "c8d8b6d992397cb8",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -22561,10 +22562,10 @@
             "regex": []
         },
         "outputInitially": true,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": false,
         "for": "0",
         "forType": "num",
@@ -23051,7 +23052,7 @@
         "z": "6a77c00f79a19693",
         "name": "FP2 STUE Illumenation",
         "server": "c8d8b6d992397cb8",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -23062,10 +23063,10 @@
             "regex": []
         },
         "outputInitially": true,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": true,
         "for": "0",
         "forType": "num",
@@ -26398,7 +26399,7 @@
                 "t": "set",
                 "p": "millIdleTemp",
                 "pt": "flow",
-                "to": "16",
+                "to": "22",
                 "tot": "num"
             },
             {
