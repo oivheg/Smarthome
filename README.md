@@ -20,7 +20,7 @@ A comprehensive Node-RED based smart home automation system with advanced temper
 This Node-RED project provides a complete smart home automation solution designed for a multi-floor residence. The system intelligently manages lighting, climate control, presence detection, and various modes (home/away/visitor) while optimizing for comfort and energy efficiency.
 
 **Key Highlights:**
-- **Multi-zone temperature control** with adaptive morning heating and zone balancing
+- **Multi-zone temperature control** with downstairs-first heating, forecast-assisted cooling, and quiet bedtime operation
 - **Advanced presence detection** using Bluetooth MAC tracking and mmWave sensors
 - **Visitor mode management** for day visits, overnight stays, and vacation house sitters
 - **Intelligent bathroom automation** with sensor fusion and door-closed protection
@@ -32,15 +32,10 @@ This Node-RED project provides a complete smart home automation solution designe
 
 ### 🌡️ Temperature Control
 - **Dual-zone climate management** (upstairs/downstairs)
-- **Adaptive morning heating** based on outdoor temperature
-- **Zone balancing** to maintain comfortable temperature differences
-- **Learning algorithms** that adjust based on performance history
-- **Seasonal modes** with automatic detection (May-September = Summer)
-- **Smart swing control**: 
-  - Upstairs heating → `fixedTop` (warm air rises)
-  - Downstairs heating → `fixedBottom` (direct heat)
-  - Cooling → `fixedTop` (cool air descends)
-- **Safety validators** preventing extreme temperatures
+- **Forecast-assisted control** using Yr and the measured downstairs temperature trend
+- **Seasonal targets** for downstairs comfort and earlier upstairs cooling in hot weather
+- **Stairwell swing control**: `fixedBottom` directs air downstairs; `fixedTop` helps serve upstairs
+- **Quiet hours and TV fan limits**, with a short post-TV cooling window
 
 ### 👥 Presence & Mode Management
 - **Home/Away detection** via Bluetooth MAC address tracking
@@ -143,46 +138,19 @@ This Node-RED project provides a complete smart home automation solution designe
 
 ## 🔄 Key Automation Flows
 
-### Temperature Control Flow
-**Location:** `Temperaturecontroll` tab
-
-**Logic:**
-1. **Season Detection**: Auto-detects Summer (May-Sep) vs Winter
-2. **Priority Zone Calculation**: 
-   - Day (9am-9pm) + Home → Upstairs priority
-   - Night/Away → Downstairs priority
-3. **Adaptive Morning Heating**:
-   ```
-   Morning Target = 20.5°C + 0.2°C × max(0, 5°C - OutsideTemp)
-   Capped at 22°C
-   ```
-4. **Zone Balancing**: Maintains max 2.5°C difference between floors
-5. **Safety Validation**: Prevents extreme temperatures and cross-floor imbalances
-
-**Key Variables:**
-- `desiredTemp`: User-set target temperature
-- `upstairsCurrentTemp`: Upper floor temperature
-- `downstairsCurrentTemp`: Lower floor temperature
-- `OutsideTemp`: External temperature
-- `seasonName`: 'Summer' or 'Winter'
-- `controlReason`: Current automation decision context
-
-### TemperatureControllV2 (current)
+### Temperature Control
 **Location:** `TemperatureControllV2` tab
 
-`Context & State Ingestion` → `Core Rules Engine` (3 outputs):
-1. **Sensibo command** (only when changed) → `Sensibo queue (1 / 15s)` → Sensibo. Commands are spaced ≥15 s so IR commands are never sent back-to-back (that made the unit lose swing and stay on `fixedTop`).
-2. **State** (every cycle) → UI + `Mill Controller`.
-3. **Re-assert**: the latest ON command is re-sent once 60 s later if it is still current, keeping swing/mode in sync with what Sensibo reports.
+- **Heating:** The stairwell heat pump aims downstairs first (`fixedBottom`). The Mill shares the downstairs target, subject to its own maximum setpoint, and idles during heat-pump cooling. Once downstairs is warm enough, `fixedTop` can top up a cold upstairs. The default occupied daytime setpoint is **23 °C in winter** and **22 °C in summer**; enter `0` in **Desired °C** to restore seasonal defaults.
+- **Forecast (next 6 hours):** The coldest upcoming hour sets heating intensity. Below about 8 °C, it starts earlier with a higher setpoint; around 2 °C, it also uses a medium fan. Two or more daytime hours with less than 40 % cloud count as solar gain. In winter, solar gain lets downstairs coast down as low as 22 °C. In summer, it starts upstairs cooling at **23 °C** rather than **23.5 °C**, because sun, not outdoor air temperature, is what overheats the house. At **24 °C**, upstairs always gets priority. The stairwell cannot reliably carry cold air upstairs on swing alone; fit an airflow guide that does not obstruct the unit, and verify upstairs temperatures with a separate high-temperature alert before relying on this for the dog.
+- **Bedtime:** The target shifts to **19 °C downstairs by 21:30**. From 20:30, the controller uses the downstairs trend and forecast to decide whether it can wait or needs active cooling. Shield playback caps the fan at medium. After 22:00 the fan is low, except for up to 30 minutes after the Shield goes into standby, and only while downstairs still needs cooling.
+- **Swing recovery:** During the day, after an hour of continuous `fixedBottom` operation, the controller briefly sends `fixedTop` and restores `fixedBottom` through the existing 15-second Sensibo queue. It skips this cycle while the TV is on, during bedtime/overnight, and during manual overrides. The existing one-minute re-assert remains for ordinary daytime command changes. Sensibo reports the requested state, not the physical vane position; check the vane on the unit after deployment.
+- **Missing data:** If either floor temperature is missing or the last valid pair is more than 10 minutes old, decisions pause and a warning appears in Node-RED; the devices are not sent a guessed temperature. An unavailable or stale forecast does not stop sensor-based control.
 
-**Mill Controller** (downstairs Mill heater) runs every cycle and is closed-loop on the downstairs sensor:
-- Idles (`millIdleTemp`, default 16 °C) when downstairs ≥ target + 0.3 °C, when downstairs is rising > 0.5 °C/h near target, or while the heat pump cools.
-- Holds the target, or boosts +1/+2 °C when downstairs is 0.25/0.75 °C below it; no boost while the heat pump heats downstairs unless ≥1 °C below.
-- `millWinterTemp` / `millSummerTemp` (dashboard "Mill max °C") are the **maximum** setpoint.
-- Zone target: day = `desiredTemp`, 1 h before pre-bedtime = min(desired, bedtime + 1) (coast-down), night/pre-bedtime = bedtime − 1, away/vacation use their own targets.
-- Re-sent every 30 min in case it was changed from the Mill app.
+### Morning Lighting
+**Location:** `Smarthome_MODE` → **Confirm morning wake-up**; `Lys` → **No motion ON while asleep**
 
-**Pre-bedtime (20:30–22:00)** cools the downstairs bedrooms towards `bedtimeTemp`: starts at +0.5 °C, stops at −0.3 °C, setpoint/fan scale with how warm it is (fan max medium while TV is on). Upstairs-only heat is cooled gently with `fixedTop` without overcooling bedrooms.
+While the house is in Sleep mode, the first short bathroom visit does not wake the house or turn on the downstairs motion lights. In the existing morning windows (06:00–11:00 weekdays, 08:00–11:00 weekends), wake-up is confirmed by a second visit after at least one minute of bathroom vacancy, 15 minutes continuously detected by the bathroom FP2, walk-in closet motion after a bathroom visit, or living-area activity. Sleep therefore lasts until one of these happens, an app/hub mode change, or a door unlock. Between 11:00 and 20:00, any activity ends Sleep, so it cannot stay stuck all day; activity from 20:00 does not, so evening movement cannot cancel bedtime Sleep. The normal Home flow then resumes. While Sleep is active, the climate controller keeps the downstairs bedtime target. After the normal wake-up time (05:30 weekdays, 07:30 weekends), it quietly warms upstairs to 21 °C with `fixedTop` and a low fan, and it does not actively cool downstairs. Local bathroom lighting and manual light controls are unchanged.
 
 ### Visitor Mode System
 **Location:** `Visitor Mode Scheduler` tab
