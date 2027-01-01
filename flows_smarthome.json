@@ -1747,7 +1747,8 @@
             "b3dedb69b46ffcec",
             "f5dc5def6cf9682d",
             "77f20bf2e3bd7a6c",
-            "22bf5f6f7c83a7f7"
+            "22bf5f6f7c83a7f7",
+            "ui_mill_setpoint"
         ],
         "x": 734,
         "y": 79,
@@ -24541,6 +24542,13 @@
                 "pt": "msg",
                 "to": "controlReason",
                 "tot": "flow"
+            },
+            {
+                "t": "set",
+                "p": "mill",
+                "pt": "msg",
+                "to": "millTarget",
+                "tot": "flow"
             }
         ],
         "action": "",
@@ -24559,7 +24567,8 @@
                 "85b665c06aaaf113",
                 "3a4a2161a5d640a7",
                 "782f52393eb0dd69",
-                "e7dad0ed8f4da24c"
+                "e7dad0ed8f4da24c",
+                "ui_mill_setpoint"
             ]
         ]
     },
@@ -24671,6 +24680,28 @@
         "className": "",
         "x": 2070,
         "y": 280,
+        "wires": []
+    },
+    {
+        "id": "ui_mill_setpoint",
+        "type": "ui-text",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "group": "f9c985920afe1003",
+        "order": 18,
+        "width": "2",
+        "height": "1",
+        "name": "Mill",
+        "label": "Mill",
+        "format": "{{msg.mill}}°C",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 2060,
+        "y": 440,
         "wires": []
     },
     {
@@ -25049,7 +25080,7 @@
         "group": "f9c985920afe1003",
         "name": "SWING DOWN",
         "label": "↓ DOWN",
-        "order": 19,
+        "order": 20,
         "width": "1",
         "height": "1",
         "emulateClick": false,
@@ -25089,7 +25120,7 @@
         "group": "f9c985920afe1003",
         "name": "SWING AUTO",
         "label": "SWING AUTO",
-        "order": 18,
+        "order": 19,
         "width": "2",
         "height": "1",
         "emulateClick": false,
@@ -25578,7 +25609,7 @@
         "group": "f9c985920afe1003",
         "name": "Mill Setpoint",
         "label": "Mill max °C (active season)",
-        "order": 20,
+        "order": 21,
         "width": "2",
         "height": "1",
         "topic": "millSetpoint",
@@ -25881,7 +25912,7 @@
         "z": "93f61741f3d55438",
         "g": "8abb9bb79a483665",
         "name": "Mill Controller",
-        "func": "const {ctx, hp} = msg;\nif (hp.action === 'paused') {\n    node.status({fill: 'yellow', shape: 'ring', text: hp.reason});\n    return null;\n}\n\nconst target = ctx.downTarget;\nconst coasting = ctx.downstairs >= target - 0.3 && ctx.downTrend > 0.5;\nconst idle = hp.action === 'cool' || ctx.downstairs >= target + 0.3 || coasting ||\n    (flow.get('millIsIdle') === true && ctx.downstairs > target - 0.2);\nconst setpoint = idle ? ctx.millIdle : Math.min(Math.round(target), ctx.millCap);\nflow.set('millIsIdle', idle);\nflow.set('millTarget', setpoint);\nconst reason = hp.action === 'cool' ? 'Heat pump cooling' : idle ? 'Coasting' : 'Downstairs support';\nflow.set('millReason', reason);\nnode.status({fill: idle ? 'grey' : 'red', shape: 'dot', text: setpoint + ' C: ' + reason});\n\nconst lastSent = flow.get('lastMillSentTs') || 0;\nif (setpoint === flow.get('lastMillTarget') && ctx.now - lastSent < 30 * 60000 && !msg.force) return null;\nflow.set('lastMillTarget', setpoint);\nflow.set('lastMillSentTs', ctx.now);\nreturn {topic: 'mill', payload: {data: {temperature: setpoint}}};",
+        "func": "const {ctx, hp} = msg;\nif (hp.action === 'paused') {\n    node.status({fill: 'yellow', shape: 'ring', text: hp.reason});\n    return null;\n}\n\n// The Mill thermostat regulates itself; give it the downstairs target unless the heat pump is cooling.\nconst cooling = hp.action === 'cool';\nconst setpoint = cooling ? ctx.millIdle : Math.min(Math.round(ctx.downTarget), ctx.millCap);\nconst reason = cooling ? 'Heat pump cooling' : 'Holding downstairs';\nflow.set('millIsIdle', cooling);\nflow.set('millTarget', setpoint);\nflow.set('millReason', reason);\nnode.status({fill: cooling ? 'grey' : 'red', shape: 'dot', text: setpoint + ' C: ' + reason});\n\nconst lastSent = flow.get('lastMillSentTs') || 0;\nif (setpoint === flow.get('lastMillTarget') && ctx.now - lastSent < 30 * 60000 && !msg.force) return null;\nflow.set('lastMillTarget', setpoint);\nflow.set('lastMillSentTs', ctx.now);\nreturn {topic: 'mill', payload: {data: {temperature: setpoint}}};",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,

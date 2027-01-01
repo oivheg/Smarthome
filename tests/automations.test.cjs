@@ -80,9 +80,21 @@ test('away keeps the daytime temperature, then the Mill goes down for bedtime', 
     assert.equal(h.run('778c5b0bcdb03f91', h.climate(21, 22.2)[1]).payload.data.temperature, 23);
     assert.equal(h.climate(21.5, 23.1)[1].hp.action, 'off', 'upstairs gets the same 21 °C minimum as at home');
     h.advance(6 * 60 * minute);
-    assert.equal(h.run('778c5b0bcdb03f91', h.climate(21, 22.2)[1]).payload.data.temperature, 16);
-    h.advance(60 * minute);
-    assert.equal(h.run('778c5b0bcdb03f91', h.climate(19, 18.6)[1]).payload.data.temperature, 19);
+    assert.equal(h.run('778c5b0bcdb03f91', h.climate(21, 22.2)[1]).payload.data.temperature, 19);
+});
+
+test('Mill keeps holding 23 °C downstairs while the heat pump tops up upstairs', () => {
+    const h = harness('2026-01-05T17:00:00');
+    h.forecast([1.6, 1, 0]);
+    const [command, state] = h.climate(19.7, 23.3);
+    assert.equal(command.swing, 'fixedTop');
+    assert.equal(h.run('778c5b0bcdb03f91', state).payload.data.temperature, 23);
+    h.global.set('isStandBy', false);
+    h.forecast([20, 20, 20], 10);
+    h.flow.set('isSummer', true);
+    const [, cooling] = h.climate(25, 24);
+    assert.equal(cooling.hp.action, 'cool');
+    assert.equal(h.run('778c5b0bcdb03f91', cooling).payload.data.temperature, 16);
 });
 
 test('sun ahead lets winter heating coast, but never below 22 downstairs', () => {
