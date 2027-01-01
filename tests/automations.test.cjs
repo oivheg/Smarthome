@@ -74,6 +74,17 @@ test('winter heat and Mill prioritize downstairs; colder hours ahead heat harder
     assert.equal(mildCommand.fanlevel, 'low');
 });
 
+test('away keeps the daytime temperature, then the Mill goes down for bedtime', () => {
+    const h = harness('2026-01-05T15:00:00');
+    h.global.set('Mode', 'away');
+    assert.equal(h.run('778c5b0bcdb03f91', h.climate(21, 22.2)[1]).payload.data.temperature, 23);
+    assert.equal(h.climate(21.5, 23.1)[1].hp.action, 'off', 'upstairs gets the same 21 °C minimum as at home');
+    h.advance(6 * 60 * minute);
+    assert.equal(h.run('778c5b0bcdb03f91', h.climate(21, 22.2)[1]).payload.data.temperature, 16);
+    h.advance(60 * minute);
+    assert.equal(h.run('778c5b0bcdb03f91', h.climate(19, 18.6)[1]).payload.data.temperature, 19);
+});
+
 test('sun ahead lets winter heating coast, but never below 22 downstairs', () => {
     const h = harness('2026-01-05T10:00:00');
     h.forecast([2, 3, 4, 5, 5, 4, 3], 10);
