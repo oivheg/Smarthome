@@ -1658,7 +1658,7 @@
         ],
         "x": 34,
         "y": 219,
-        "w": 612,
+        "w": 642,
         "h": 302
     },
     {
@@ -1709,7 +1709,6 @@
             "label": true
         },
         "nodes": [
-            "9ed50ee3e7138a72",
             "484afb9b50293915",
             "370f5c38eaf1114a",
             "ea9996302e4e6e2a",
@@ -1722,14 +1721,7 @@
             "80e6c0cfed8ded23",
             "ef6f14295db2769f",
             "9cd3e389ab3f3416",
-            "720f369e3cdd565a",
-            "a1835194ef99e4a5",
-            "66cea975688fab3a",
-            "85b665c06aaaf113",
-            "3a4a2161a5d640a7",
-            "782f52393eb0dd69",
             "1dab6cec88f6c090",
-            "e7dad0ed8f4da24c",
             "c7a70a339720df80",
             "7a6977df62eb1b7a",
             "fa8dae68111209c2",
@@ -1738,17 +1730,17 @@
             "dab4a17b21588dcf",
             "de3a5934c9b33469",
             "204e3b629a63f7ef",
-            "bce7c8a00a334868",
             "7565a5e6a586280f",
             "4bb5127eacdc6559",
-            "16ee95712834eff5",
             "373faf6483b36a70",
             "4368b08534ec2470",
             "b3dedb69b46ffcec",
             "f5dc5def6cf9682d",
             "77f20bf2e3bd7a6c",
             "22bf5f6f7c83a7f7",
-            "ui_mill_setpoint"
+            "ui_mill_setpoint",
+            "9ed50ee3e7138a72",
+            "d7afc9732933e0b2"
         ],
         "x": 734,
         "y": 79,
@@ -1769,7 +1761,7 @@
         ],
         "x": 104,
         "y": 899,
-        "w": 262,
+        "w": 160,
         "h": 82
     },
     {
@@ -1812,9 +1804,9 @@
             "dcbeaa616869b3e4",
             "ccb62e4a23a30d15"
         ],
-        "x": 44,
+        "x": -36,
         "y": 599,
-        "w": 672,
+        "w": 752,
         "h": 209.5
     },
     {
@@ -7322,6 +7314,41 @@
         ]
     },
     {
+        "id": "wake_out_basement",
+        "type": "link out",
+        "z": "aa0ae7ae.75d228",
+        "g": "172b4292bafc68a7",
+        "name": "Basement living area",
+        "mode": "link",
+        "links": [
+            "wake_in_living"
+        ],
+        "x": 480,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "basement_sleep_light_gate",
+        "type": "function",
+        "z": "aa0ae7ae.75d228",
+        "g": "172b4292bafc68a7",
+        "name": "No motion ON while asleep",
+        "func": "if (global.get('Mode') === 'sleep' && msg.payload === true) return null;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 980,
+        "wires": [
+            [
+                "183c95c7745f2ea4"
+            ]
+        ]
+    },
+    {
         "id": "1329b56.bea634b",
         "type": "link in",
         "z": "8b99f8fe.7b27b8",
@@ -8383,6 +8410,148 @@
         "wires": [
             [
                 "d13df963babc7388"
+            ]
+        ]
+    },
+    {
+        "id": "f7d564cdf8628c53",
+        "type": "function",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Confirm morning wake-up",
+        "func": "if (typeof msg.payload !== 'boolean') return null;\nconst d = new Date();\nconst day = d.toDateString();\nconst insideWindow = date => date.toDateString() === day &&\n    date.getHours() >= ([0, 6].includes(date.getDay()) ? 8 : 6) && date.getHours() < 11;\nconst sleeping = () => global.get('Mode') === 'sleep' && !global.get('manualmode') &&\n    !global.get('VisitorMode')?.enabled;\nif (!sleeping()) return null;\n// After the morning window, any activity ends Sleep.\nif (!insideWindow(d)) {\n    if (d.getHours() < 11 || d.getHours() >= 20 || msg.payload !== true) return null;\n    node.status({fill: 'green', shape: 'dot', text: 'Late-morning activity'});\n    return {payload: true};\n}\n\nlet state = context.get('wakeState');\nif (state?.day !== day) state = {day, visits: 0};\nconst now = d.getTime();\nconst wakeUp = reason => {\n    state.confirmed = true;\n    context.set('wakeState', state);\n    node.status({fill: 'green', shape: 'dot', text: reason});\n    return {payload: true};\n};\nif (state.confirmed) return null;\n\nif (msg.wakeSignal === 'living' && msg.payload) return wakeUp('Living area active');\nif (msg.wakeSignal === 'closet' && msg.payload && state.visits) return wakeUp('Bathroom then closet');\nif (msg.wakeSignal !== 'bathroom') return null;\n\nif (msg.payload && !state.occupiedAt) {\n    if (!state.visits || now - state.leftAt >= 60000) state.visits++;\n    if (state.visits >= 2) return wakeUp('Second bathroom visit');\n    state.occupiedAt = now;\n    setTimeout(() => {\n        const latest = context.get('wakeState');\n        if (latest?.day === day && latest.occupiedAt === now && !latest.confirmed &&\n            insideWindow(new Date()) && sleeping()) {\n            state = latest;\n            node.send(wakeUp('Bathroom occupied for 15 minutes'));\n        }\n    }, 15 * 60000);\n    node.status({fill: 'blue', shape: 'ring', text: 'First bathroom visit; keeping Sleep'});\n} else if (!msg.payload && state.occupiedAt) {\n    state.occupiedAt = 0;\n    state.leftAt = now;\n}\ncontext.set('wakeState', state);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 720,
+        "wires": [
+            [
+                "2e0d79f5.69a796"
+            ]
+        ]
+    },
+    {
+        "id": "wake_in_bathroom",
+        "type": "link in",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Bathroom FP2",
+        "links": [
+            "ca84a21742d3e0cd"
+        ],
+        "x": 195,
+        "y": 680,
+        "wires": [
+            [
+                "wake_tag_bathroom"
+            ]
+        ]
+    },
+    {
+        "id": "wake_tag_bathroom",
+        "type": "change",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Bathroom FP2",
+        "rules": [
+            {
+                "t": "set",
+                "p": "wakeSignal",
+                "pt": "msg",
+                "to": "bathroom",
+                "tot": "str"
+            }
+        ],
+        "x": 360,
+        "y": 680,
+        "wires": [
+            [
+                "f7d564cdf8628c53"
+            ]
+        ]
+    },
+    {
+        "id": "wake_in_closet",
+        "type": "link in",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Walk-in closet",
+        "links": [
+            "5db3412dac700df1"
+        ],
+        "x": 195,
+        "y": 720,
+        "wires": [
+            [
+                "wake_tag_closet"
+            ]
+        ]
+    },
+    {
+        "id": "wake_tag_closet",
+        "type": "change",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Walk-in closet",
+        "rules": [
+            {
+                "t": "set",
+                "p": "wakeSignal",
+                "pt": "msg",
+                "to": "closet",
+                "tot": "str"
+            }
+        ],
+        "x": 360,
+        "y": 720,
+        "wires": [
+            [
+                "f7d564cdf8628c53"
+            ]
+        ]
+    },
+    {
+        "id": "wake_in_living",
+        "type": "link in",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Living area",
+        "links": [
+            "bc76c6da083bdd3b",
+            "wake_out_basement"
+        ],
+        "x": 195,
+        "y": 760,
+        "wires": [
+            [
+                "wake_tag_living"
+            ]
+        ]
+    },
+    {
+        "id": "wake_tag_living",
+        "type": "change",
+        "z": "8b99f8fe.7b27b8",
+        "g": "429d0786e75351cd",
+        "name": "Living area",
+        "rules": [
+            {
+                "t": "set",
+                "p": "wakeSignal",
+                "pt": "msg",
+                "to": "living",
+                "tot": "str"
+            }
+        ],
+        "x": 360,
+        "y": 760,
+        "wires": [
+            [
+                "f7d564cdf8628c53"
             ]
         ]
     },
@@ -24283,20 +24452,20 @@
         "z": "93f61741f3d55438",
         "g": "cbcdc47557438b27",
         "name": "Validate & Store Indoor Temps",
-        "x": 520,
-        "y": 320,
-        "wires": [
-            [
-                "9cd3e389ab3f3416"
-            ]
-        ],
         "func": "const up = msg.result?.measurements?.temperature;\nconst down = msg.result?.motionSensors?.[0]?.measurements?.temperature;\nif (!Number.isFinite(up) || !Number.isFinite(down)) {\n    node.error('Sensibo response is missing a floor temperature', msg);\n    return null;\n}\nflow.set('upstairsTemp', up);\nflow.set('downstairsTemp', down);\nflow.set('indoorSampleAt', Date.now());\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
-        "libs": []
+        "libs": [],
+        "x": 520,
+        "y": 320,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
     },
     {
         "id": "d546a8eae898f0f7",
@@ -24502,77 +24671,6 @@
         ]
     },
     {
-        "id": "9ed50ee3e7138a72",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "Prep UI Data",
-        "rules": [
-            {
-                "t": "set",
-                "p": "upstairs",
-                "pt": "msg",
-                "to": "upstairsTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "downstairs",
-                "pt": "msg",
-                "to": "downstairsTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "outside",
-                "pt": "msg",
-                "to": "outsideTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "target",
-                "pt": "msg",
-                "to": "targetTemp",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "reason",
-                "pt": "msg",
-                "to": "controlReason",
-                "tot": "flow"
-            },
-            {
-                "t": "set",
-                "p": "mill",
-                "pt": "msg",
-                "to": "millTarget",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1690,
-        "y": 260,
-        "wires": [
-            [
-                "66cea975688fab3a",
-                "bce7c8a00a334868",
-                "720f369e3cdd565a",
-                "a1835194ef99e4a5",
-                "85b665c06aaaf113",
-                "3a4a2161a5d640a7",
-                "782f52393eb0dd69",
-                "e7dad0ed8f4da24c",
-                "ui_mill_setpoint"
-            ]
-        ]
-    },
-    {
         "id": "484afb9b50293915",
         "type": "ui-text",
         "z": "93f61741f3d55438",
@@ -24582,14 +24680,17 @@
         "width": "6",
         "height": "1",
         "name": "Status",
-        "label": "",
+        "label": "controlReason",
         "format": "{{msg.reason}}",
         "layout": "col-center",
         "style": false,
         "font": "",
         "fontSize": 14,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
+        "value": "controlReason",
+        "valueType": "flow",
         "x": 2070,
         "y": 120,
         "wires": []
@@ -24611,7 +24712,10 @@
         "font": "",
         "fontSize": 16,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
+        "value": "upstairsTemp",
+        "valueType": "flow",
         "x": 2080,
         "y": 160,
         "wires": []
@@ -24633,7 +24737,10 @@
         "font": "",
         "fontSize": 16,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
+        "value": "downstairsTemp",
+        "valueType": "flow",
         "x": 2090,
         "y": 200,
         "wires": []
@@ -24655,7 +24762,10 @@
         "font": "",
         "fontSize": 16,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
+        "value": "outsideTemp",
+        "valueType": "flow",
         "x": 2080,
         "y": 240,
         "wires": []
@@ -24669,16 +24779,19 @@
         "order": 17,
         "width": "2",
         "height": "1",
-        "name": "Target",
-        "label": "Target",
+        "name": "targetTemp",
+        "label": "targetTemp",
         "format": "{{msg.target}}°C",
         "layout": "row-left",
         "style": false,
         "font": "",
         "fontSize": 16,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "x": 2070,
+        "value": "targetTemp",
+        "valueType": "flow",
+        "x": 2090,
         "y": 280,
         "wires": []
     },
@@ -24699,8 +24812,11 @@
         "font": "",
         "fontSize": 16,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "x": 2060,
+        "value": "lastMillTarget",
+        "valueType": "flow",
+        "x": 2090,
         "y": 440,
         "wires": []
     },
@@ -24714,14 +24830,17 @@
         "width": "2",
         "height": "1",
         "name": "Action",
-        "label": "Action",
+        "label": "heatpumpAction",
         "format": "{{flow.heatpumpAction}}",
         "layout": "row-left",
         "style": false,
         "font": "",
         "fontSize": 16,
         "color": "#717171",
+        "wrapText": false,
         "className": "",
+        "value": "heatpumpAction",
+        "valueType": "flow",
         "x": 2090,
         "y": 320,
         "wires": []
@@ -24760,20 +24879,20 @@
         "z": "93f61741f3d55438",
         "g": "1a7de8f831bb8450",
         "name": "Store Desired Temp",
-        "x": 990,
-        "y": 160,
-        "wires": [
-            [
-                "9cd3e389ab3f3416"
-            ]
-        ],
         "func": "const value = typeof msg.payload === 'string' && msg.payload.trim() ? Number(msg.payload) : msg.payload;\nif (value !== 0 && (!Number.isFinite(value) || value < 22 || value > 26)) {\n    node.error('Desired temperature must be 0 (seasonal) or 22–26 °C', msg);\n    return null;\n}\nflow.set('desiredTemp', value);\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
-        "libs": []
+        "libs": [],
+        "x": 990,
+        "y": 160,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
     },
     {
         "id": "24e656eaecf62a7e",
@@ -25026,9 +25145,9 @@
         "y": 340,
         "wires": [
             [
-                "9ed50ee3e7138a72",
                 "4368b08534ec2470",
-                "a661b6e56164d516"
+                "a661b6e56164d516",
+                "9ed50ee3e7138a72"
             ]
         ]
     },
@@ -25176,8 +25295,8 @@
         "y": 380,
         "wires": [
             [
-                "9ed50ee3e7138a72",
-                "4368b08534ec2470"
+                "4368b08534ec2470",
+                "9ed50ee3e7138a72"
             ]
         ]
     },
@@ -25203,8 +25322,8 @@
         "y": 420,
         "wires": [
             [
-                "9ed50ee3e7138a72",
-                "4368b08534ec2470"
+                "4368b08534ec2470",
+                "9ed50ee3e7138a72"
             ]
         ]
     },
@@ -25267,174 +25386,6 @@
         ]
     },
     {
-        "id": "720f369e3cdd565a",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "Prep UI Data",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "upstairsTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1890,
-        "y": 160,
-        "wires": [
-            [
-                "370f5c38eaf1114a"
-            ]
-        ]
-    },
-    {
-        "id": "a1835194ef99e4a5",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "downstairsTemp",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "downstairsTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1900,
-        "y": 200,
-        "wires": [
-            [
-                "ea9996302e4e6e2a"
-            ]
-        ]
-    },
-    {
-        "id": "66cea975688fab3a",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "controlReason",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "controlReason",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1900,
-        "y": 120,
-        "wires": [
-            [
-                "484afb9b50293915"
-            ]
-        ]
-    },
-    {
-        "id": "85b665c06aaaf113",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "outsideTemp",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "outsideTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1890,
-        "y": 240,
-        "wires": [
-            [
-                "fd7fa40c1eb9e351"
-            ]
-        ]
-    },
-    {
-        "id": "3a4a2161a5d640a7",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "target",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "targetTemp",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1870,
-        "y": 280,
-        "wires": [
-            [
-                "83731f868e8fa486"
-            ]
-        ]
-    },
-    {
-        "id": "782f52393eb0dd69",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "heatpumpAction",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "heatpumpAction",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1900,
-        "y": 320,
-        "wires": [
-            [
-                "3cc550febb728585"
-            ]
-        ]
-    },
-    {
         "id": "e34234267cef4625",
         "type": "debug",
         "z": "93f61741f3d55438",
@@ -25471,39 +25422,11 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "payload",
-        "valueType": "msg",
+        "value": "fanlevel",
+        "valueType": "flow",
         "x": 2100,
         "y": 360,
         "wires": []
-    },
-    {
-        "id": "e7dad0ed8f4da24c",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "fanlevel",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "fanlevel",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1880,
-        "y": 360,
-        "wires": [
-            [
-                "1dab6cec88f6c090"
-            ]
-        ]
     },
     {
         "id": "2a718678533f7b5b",
@@ -25559,34 +25482,6 @@
         "wires": []
     },
     {
-        "id": "bce7c8a00a334868",
-        "type": "change",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "name": "fanlevel",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "swing",
-                "tot": "flow"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1880,
-        "y": 400,
-        "wires": [
-            [
-                "204e3b629a63f7ef"
-            ]
-        ]
-    },
-    {
         "id": "7565a5e6a586280f",
         "type": "ui-event",
         "z": "93f61741f3d55438",
@@ -25636,29 +25531,6 @@
         ]
     },
     {
-        "id": "16ee95712834eff5",
-        "type": "ui-text",
-        "z": "93f61741f3d55438",
-        "g": "1a7de8f831bb8450",
-        "group": "f9c985920afe1003",
-        "order": 2,
-        "width": "4",
-        "height": "1",
-        "name": "Mill Targets",
-        "label": "Mill targets",
-        "format": "Winter {{flow.millWinterTemp}}°C · Summer {{flow.millSummerTemp}}°C",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 14,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "x": 2090,
-        "y": 440,
-        "wires": []
-    },
-    {
         "id": "373faf6483b36a70",
         "type": "ui-text",
         "z": "93f61741f3d55438",
@@ -25677,6 +25549,8 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
+        "value": "seasonLabel",
+        "valueType": "flow",
         "x": 2100,
         "y": 400,
         "wires": []
@@ -25801,20 +25675,20 @@
         "z": "93f61741f3d55438",
         "g": "cbcdc47557438b27",
         "name": "Store Yr Forecast",
-        "x": 510,
-        "y": 480,
-        "wires": [
-            [
-                "9cd3e389ab3f3416"
-            ]
-        ],
         "func": "const series = msg.payload?.properties?.timeseries;\nconst temp = row => row?.data?.instant?.details?.air_temperature;\nconst outside = temp(series?.[0]);\nif (!Number.isFinite(outside)) {\n    node.error('Yr response is missing an outdoor temperature', msg);\n    return null;\n}\nconst now = Date.now();\nconst day = series.filter(row => {\n    const time = Date.parse(row.time);\n    return time >= now - 3600000 && time < now + 24 * 3600000;\n}).map(temp).filter(Number.isFinite);\nconst average = day.length ? day.reduce((sum, t) => sum + t, 0) / day.length : outside;\nconst month = new Date(now).getMonth() + 1;\nflow.set('outsideTemp', outside);\nflow.set('isSummer', month >= 5 && month <= 9 && average >= 13);\n// Next 6 hours: the coldest hour drives heat loss; sunny daytime hours drive solar gain.\nconst next6 = series.slice(0, 7);\nconst sunHours = next6.filter(row => {\n    const hour = new Date(row.time).getHours();\n    return hour >= 9 && hour < 18 && row.data?.instant?.details?.cloud_area_fraction < 40;\n}).length;\nflow.set('weatherForecast', {\n    at: now,\n    cold: Math.min(...next6.map(temp).filter(Number.isFinite)),\n    nextHour: Number.isFinite(temp(series[1])) ? temp(series[1]) : outside,\n    sunHours\n});\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
-        "libs": []
+        "libs": [],
+        "x": 510,
+        "y": 480,
+        "wires": [
+            [
+                "9cd3e389ab3f3416"
+            ]
+        ]
     },
     {
         "id": "069481a4f1a3b436",
@@ -26087,8 +25961,8 @@
                 "8abf9b9560e16f55"
             ],
             [
-                "9ed50ee3e7138a72",
-                "778c5b0bcdb03f91"
+                "778c5b0bcdb03f91",
+                "9ed50ee3e7138a72"
             ],
             [
                 "c0be23b432a6dc5b"
@@ -26188,179 +26062,60 @@
         ]
     },
     {
-        "id": "f7d564cdf8628c53",
-        "type": "function",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Confirm morning wake-up",
-        "func": "if (typeof msg.payload !== 'boolean') return null;\nconst d = new Date();\nconst day = d.toDateString();\nconst insideWindow = date => date.toDateString() === day &&\n    date.getHours() >= ([0, 6].includes(date.getDay()) ? 8 : 6) && date.getHours() < 11;\nconst sleeping = () => global.get('Mode') === 'sleep' && !global.get('manualmode') &&\n    !global.get('VisitorMode')?.enabled;\nif (!sleeping()) return null;\n// After the morning window, any activity ends Sleep.\nif (!insideWindow(d)) {\n    if (d.getHours() < 11 || d.getHours() >= 20 || msg.payload !== true) return null;\n    node.status({fill: 'green', shape: 'dot', text: 'Late-morning activity'});\n    return {payload: true};\n}\n\nlet state = context.get('wakeState');\nif (state?.day !== day) state = {day, visits: 0};\nconst now = d.getTime();\nconst wakeUp = reason => {\n    state.confirmed = true;\n    context.set('wakeState', state);\n    node.status({fill: 'green', shape: 'dot', text: reason});\n    return {payload: true};\n};\nif (state.confirmed) return null;\n\nif (msg.wakeSignal === 'living' && msg.payload) return wakeUp('Living area active');\nif (msg.wakeSignal === 'closet' && msg.payload && state.visits) return wakeUp('Bathroom then closet');\nif (msg.wakeSignal !== 'bathroom') return null;\n\nif (msg.payload && !state.occupiedAt) {\n    if (!state.visits || now - state.leftAt >= 60000) state.visits++;\n    if (state.visits >= 2) return wakeUp('Second bathroom visit');\n    state.occupiedAt = now;\n    setTimeout(() => {\n        const latest = context.get('wakeState');\n        if (latest?.day === day && latest.occupiedAt === now && !latest.confirmed &&\n            insideWindow(new Date()) && sleeping()) {\n            state = latest;\n            node.send(wakeUp('Bathroom occupied for 15 minutes'));\n        }\n    }, 15 * 60000);\n    node.status({fill: 'blue', shape: 'ring', text: 'First bathroom visit; keeping Sleep'});\n} else if (!msg.payload && state.occupiedAt) {\n    state.occupiedAt = 0;\n    state.leftAt = now;\n}\ncontext.set('wakeState', state);\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 700,
-        "y": 720,
-        "wires": [
-            [
-                "2e0d79f5.69a796"
-            ]
-        ]
-    },
-    {
-        "id": "wake_in_bathroom",
-        "type": "link in",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Bathroom FP2",
-        "links": [
-            "ca84a21742d3e0cd"
-        ],
-        "x": 195,
-        "y": 680,
-        "wires": [
-            [
-                "wake_tag_bathroom"
-            ]
-        ]
-    },
-    {
-        "id": "wake_tag_bathroom",
+        "id": "9ed50ee3e7138a72",
         "type": "change",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Bathroom FP2",
-        "rules": [
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "Prep UI Data",
+        "rules": [],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1690,
+        "y": 260,
+        "wires": [
+            [
+                "ui_mill_setpoint",
+                "370f5c38eaf1114a",
+                "ea9996302e4e6e2a",
+                "fd7fa40c1eb9e351",
+                "83731f868e8fa486",
+                "3cc550febb728585",
+                "1dab6cec88f6c090",
+                "204e3b629a63f7ef",
+                "484afb9b50293915"
+            ]
+        ]
+    },
+    {
+        "id": "d7afc9732933e0b2",
+        "type": "inject",
+        "z": "93f61741f3d55438",
+        "g": "1a7de8f831bb8450",
+        "name": "",
+        "props": [
             {
-                "t": "set",
-                "p": "wakeSignal",
-                "pt": "msg",
-                "to": "bathroom",
-                "tot": "str"
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
             }
         ],
-        "x": 360,
-        "y": 680,
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1880,
+        "y": 420,
         "wires": [
             [
-                "f7d564cdf8628c53"
-            ]
-        ]
-    },
-    {
-        "id": "wake_in_closet",
-        "type": "link in",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Walk-in closet",
-        "links": [
-            "5db3412dac700df1"
-        ],
-        "x": 195,
-        "y": 720,
-        "wires": [
-            [
-                "wake_tag_closet"
-            ]
-        ]
-    },
-    {
-        "id": "wake_tag_closet",
-        "type": "change",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Walk-in closet",
-        "rules": [
-            {
-                "t": "set",
-                "p": "wakeSignal",
-                "pt": "msg",
-                "to": "closet",
-                "tot": "str"
-            }
-        ],
-        "x": 360,
-        "y": 720,
-        "wires": [
-            [
-                "f7d564cdf8628c53"
-            ]
-        ]
-    },
-    {
-        "id": "wake_in_living",
-        "type": "link in",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Living area",
-        "links": [
-            "bc76c6da083bdd3b",
-            "wake_out_basement"
-        ],
-        "x": 195,
-        "y": 760,
-        "wires": [
-            [
-                "wake_tag_living"
-            ]
-        ]
-    },
-    {
-        "id": "wake_tag_living",
-        "type": "change",
-        "z": "8b99f8fe.7b27b8",
-        "g": "429d0786e75351cd",
-        "name": "Living area",
-        "rules": [
-            {
-                "t": "set",
-                "p": "wakeSignal",
-                "pt": "msg",
-                "to": "living",
-                "tot": "str"
-            }
-        ],
-        "x": 360,
-        "y": 760,
-        "wires": [
-            [
-                "f7d564cdf8628c53"
-            ]
-        ]
-    },
-    {
-        "id": "wake_out_basement",
-        "type": "link out",
-        "z": "aa0ae7ae.75d228",
-        "g": "172b4292bafc68a7",
-        "name": "Basement living area",
-        "mode": "link",
-        "links": [
-            "wake_in_living"
-        ],
-        "x": 480,
-        "y": 1000,
-        "wires": []
-    },
-    {
-        "id": "basement_sleep_light_gate",
-        "type": "function",
-        "z": "aa0ae7ae.75d228",
-        "g": "172b4292bafc68a7",
-        "name": "No motion ON while asleep",
-        "func": "if (global.get('Mode') === 'sleep' && msg.payload === true) return null;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1120,
-        "y": 980,
-        "wires": [
-            [
-                "183c95c7745f2ea4"
+                "373faf6483b36a70"
             ]
         ]
     }
