@@ -45,7 +45,9 @@ function harness(start = '2026-01-05T12:00:00') {
             run('37467325c46967b5', {result: {
                 measurements: {temperature: up}, motionSensors: [{measurements: {temperature: down}}]
             }});
-            return run('dcbeaa616869b3e4', run('ccb62e4a23a30d15'));
+            const out = run('dcbeaa616869b3e4', run('ccb62e4a23a30d15'));
+            if (Array.isArray(out[0]) && out[0][0].reset) out[0] = out[0][1];
+            return out;
         },
         forecast(series, cloud = 90) {
             run('64dd0fd84e556ab7', {payload: {properties: {timeseries: series.map((temperature, i) => ({
@@ -72,6 +74,19 @@ test('winter heat and Mill prioritize downstairs; colder hours ahead heat harder
     const [mildCommand] = mild.climate(21.5, 22.6);
     assert.equal(mildCommand.targetTemperature, 24);
     assert.equal(mildCommand.fanlevel, 'low');
+});
+
+test('TV off sends the post-TV cooling at once and the Mill never heats against it', () => {
+    const h = harness('2026-12-31T21:00:00');
+    h.flow.set('millIdleTemp', 22);
+    h.global.set('isStandBy', false);
+    h.climate(20.5, 22);
+    h.advance(minute);
+    h.global.set('isStandBy', true);
+    const [command, state] = h.run('dcbeaa616869b3e4', h.run('ccb62e4a23a30d15'));
+    assert.equal(command[0].reset, true);
+    assert.equal(command[1].fanlevel, 'high');
+    assert.equal(h.run('778c5b0bcdb03f91', state).payload.data.temperature, 18);
 });
 
 test('away keeps the daytime temperature, then the Mill goes down for bedtime', () => {
